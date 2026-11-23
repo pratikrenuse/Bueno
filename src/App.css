@@ -4492,3 +4492,23 @@ button.fbp-d-tile:hover { border-color: #5B7FCC; }
 @media (prefers-reduced-motion:reduce){.h7-news-dot::after{animation:none}}
 .h7 .h7-news{padding:96px 0}
 @media (max-width:900px){.h7 .h7-news{padding:72px 0}}
+
+/* Lists inside the visible copy of the prerendered guidance (directory pages, seo/townGuide.js). */
+.tool-faq-visible ul { margin: 0 0 18px; padding-left: 20px; }
+.tool-faq-visible li { margin: 0 0 10px; font-size: 1rem; line-height: 1.65; color: var(--navy); }
+.tool-faq-visible li strong { font-weight: 600; }
+
+/* Data pages (seo/dataPages.js): the table is the content, so it reads as a plain, wide table. */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0 8px; font-size: 0.95rem; }
+.data-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; color: var(--navy); }
+.data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(1, 2, 33, 0.12); vertical-align: top; }
+.data-table thead th { font-weight: 600; border-bottom: 2px solid rgba(1, 2, 33, 0.25); }
+.data-table td { white-space: nowrap; }
+.data-foot { font-size: 0.875rem; opacity: 0.8; }
+@media (max-width: 640px) { .data-table { display: block; overflow-x: auto; } }
+
+/* The trades directory sits on navy, so its copy of the guidance reads in white. */
+.trades-shell .tool-faq-visible h2,
+.trades-shell .tool-faq-visible p,
+.trades-shell .tool-faq-visible li { color: #FFFFFF; }
+.trades-shell .tool-faq-visible a { color: var(--light-blue); }

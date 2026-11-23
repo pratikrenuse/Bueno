@@ -76,6 +76,9 @@ const cap = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 // question per language. They exist because a calculator cannot be quoted: an answer engine
 // needs a sentence, an article and a date, and these carry all three.
 import { ANSWERS } from '../answers/answers.js';
+import { townGuide } from './townGuide.js';
+import { itpDataPage, DATA_ITP_PATH } from './dataPages.js';
+import { REGION_ROWS, REGION_BASE, regionPage, regionLinks, placeTaxBlock } from './regionPages.js';
 import { ABOUT } from '../answers/about.js';
 import { GUIDES as ALL_GUIDES } from '../guides/index.js';
 import { sourceLine, lastCheckedOf, citationsOf } from '../answers/sources.js';
@@ -217,6 +220,7 @@ export function buildRoutes({ tools } = {}) {
           // at the pages that do, and they point back.
           ...ANSWERS.filter(x => x.tool === t.slug).slice(0, 4)
             .map(x => ({ href: lp(locale, `${ANSWERS_PATH}/${x.slug}`), label: x.q[locale] })),
+          ...(t.slug === 'purchase-costs' ? [{ href: lp(locale, DATA_ITP_PATH), label: itpDataPage(locale).h1 }] : []),
           ...siblings.map(o => ({ href: lp(locale, o.path), label: TOOL_COPY[o.slug]?.[locale]?.h1 || o.title })),
           { href: lp(locale, HUBS.trades.path), label: ui.trades },
           { href: lp(locale, HUBS.pros.path), label: ui.pros },
@@ -298,6 +302,8 @@ export function buildRoutes({ tools } = {}) {
         // true and useful; linking them would put a URL in the sitemap that has no file.
         mentions: d.mentions,
         alternates: {},
+        // The purchase tax in this province's region, in the page's own HTML (seo/regionPages.js).
+        townGuide: placeTaxBlock({ provinceKey: region, place: d.ctx.prov, seed: `province:${region}`, locale, lp }),
       });
     }
   }
@@ -384,6 +390,8 @@ export function buildRoutes({ tools } = {}) {
           links: townHubLinks(hubKey, slug, locale),
           alternates: {},
           townSlug: slug, hub: hubKey,
+          // The purchase tax in this town's region, in the page's own HTML (seo/regionPages.js).
+          townGuide: placeTaxBlock({ provinceKey: t.region, place: t.town, seed: `${hubKey}:${slug}`, locale, lp }),
         });
 
         // --- one page per category in that town -------------------------------------------------
@@ -420,6 +428,18 @@ export function buildRoutes({ tools } = {}) {
             links: townCategoryLinks(hubKey, slug, c.slug, locale),
             alternates: {},
             townSlug: slug, hub: hubKey, categorySlug: c.slug,
+            // What to check before hiring, and two verified answers that fit the category, in
+            // the page's own HTML (seo/townGuide.js explains why).
+            townGuide: (() => {
+              const g = townGuide({
+                hubKey, catSlug: c.slug, townSlug: slug, locale,
+                toolHref: lp(locale, '/contractor-check'),
+                toolLabel: TOOL_COPY['contractor-check']?.[locale]?.h1,
+              });
+              if (!g) return null;
+              g.faq = g.faq.map(f => ({ ...f, href: lp(locale, `${ANSWERS_PATH}/${f.slug}`) }));
+              return g;
+            })(),
           });
         }
       }
@@ -442,7 +462,7 @@ export function buildRoutes({ tools } = {}) {
       breadcrumbs: [{ name: ui.home, path: lp(locale, '/') }, { name: a.hub, path }],
       changefreq: CHANGEFREQ.tool,
       priority: 0.8,
-      links: [],
+      links: [{ href: lp(locale, DATA_ITP_PATH), label: itpDataPage(locale).h1 }],
       sections: TOPICS.map(topic => ({
         h2: TOPIC_UI[locale][topic],
         links: ANSWERS.filter(x => x.topic === topic)
@@ -517,7 +537,7 @@ export function buildRoutes({ tools } = {}) {
       breadcrumbs: [{ name: ui.home, path: lp(locale, '/') }, { name: g.hub, path: hub }],
       changefreq: CHANGEFREQ.tool,
       priority: 0.8,
-      links: [],
+      links: [{ href: lp(locale, DATA_ITP_PATH), label: itpDataPage(locale).h1 }],
       sections: TOPICS.map(topic => ({
         h2: TOPIC_UI[locale][topic],
         links: GUIDES.filter(x => x.topic === topic)
@@ -566,6 +586,82 @@ export function buildRoutes({ tools } = {}) {
         citations: citationsOf(x.rules),
         lastChecked: checked,
         toolSlug: x.tool,
+      });
+    }
+  }
+
+  // --- data pages ----------------------------------------------------------------------------
+  // Figures the site works out itself from its verified rules, as a table with a source for every
+  // number (seo/dataPages.js). One page per locale.
+  for (const locale of LOCALES) {
+    const ui = UI[locale];
+    const d = itpDataPage(locale);
+    const p = lp(locale, DATA_ITP_PATH);
+    const purchase = toolPages.find(t => t.slug === 'purchase-costs');
+    const related = ['who-pays-transfer-tax-on-a-resale-home-in-spain', 'do-i-pay-itp-or-iva-when-buying-in-spain',
+      'difference-cadastral-value-and-valor-de-referencia', 'itp-rate-valencia-2026', 'property-transfer-tax-rate-in-catalonia',
+      'itp-on-a-resale-home-in-madrid', 'property-transfer-tax-in-mallorca-and-the-balearics', 'do-foreign-buyers-pay-20-percent-itp-in-catalonia']
+      .map(s => ANSWERS.find(a => a.slug === s)).filter(Boolean);
+    add({
+      path: p, locale, kind: 'data', group: 'data:itp',
+      title: d.title,
+      description: d.description,
+      h1: d.h1,
+      intro: d.intro,
+      table: d.table,
+      sources: d.sources,
+      sourcesLabel: d.sourcesLabel,
+      breadcrumbs: [
+        { name: ui.home, path: lp(locale, '/') },
+        { name: d.h1, path: p },
+      ],
+      changefreq: CHANGEFREQ.tool,
+      priority: 0.8,
+      links: [
+        ...(purchase ? [{ href: lp(locale, purchase.path), label: `${d.toolLabel}: ${TOOL_COPY['purchase-costs']?.[locale]?.h1 || purchase.title}` }] : []),
+        ...related.map(a => ({ href: lp(locale, `${ANSWERS_PATH}/${a.slug}`), label: a.q[locale] })),
+        ...(GUIDES.find(g => g.slug === 'costs-of-buying-property-in-spain')
+          ? [{ href: lp(locale, `${GUIDES_PATH}/costs-of-buying-property-in-spain`), label: GUIDES.find(g => g.slug === 'costs-of-buying-property-in-spain').i18n[locale].h1 }] : []),
+        { href: lp(locale, GUIDES_PATH), label: GUIDES_UI[locale].hub },
+        { href: lp(locale, '/about'), label: ABOUT[locale].h1 },
+      ],
+      alternates: {},
+      citations: d.citations,
+      lastChecked: d.lastChecked,
+      toolSlug: 'purchase-costs',
+      sections: [regionLinks(locale, lp)],
+    });
+
+    // One page per region with a confirmed rate (seo/regionPages.js).
+    for (const row of REGION_ROWS) {
+      const r = regionPage(row.region, locale);
+      const rp = lp(locale, `${REGION_BASE}/${row.slug}`);
+      add({
+        path: rp, locale, kind: 'data', group: `data:itp:${row.slug}`,
+        title: r.title,
+        description: r.description,
+        h1: r.h1,
+        intro: r.intro,
+        table: r.table,
+        sources: r.sources,
+        sourcesLabel: r.sourcesLabel,
+        breadcrumbs: [
+          { name: ui.home, path: lp(locale, '/') },
+          { name: d.h1, path: p },
+          { name: r.h1, path: rp },
+        ],
+        changefreq: CHANGEFREQ.tool,
+        priority: 0.7,
+        links: [
+          { href: p, label: `${r.nationalLabel}: ${d.h1}` },
+          ...(purchase ? [{ href: lp(locale, purchase.path), label: `${d.toolLabel}: ${TOOL_COPY['purchase-costs']?.[locale]?.h1 || purchase.title}` }] : []),
+          ...r.answers.map(a => ({ href: lp(locale, `${ANSWERS_PATH}/${a.slug}`), label: a.q[locale] })),
+          { href: lp(locale, '/about'), label: ABOUT[locale].h1 },
+        ],
+        alternates: {},
+        citations: r.citations,
+        lastChecked: r.lastChecked,
+        toolSlug: 'purchase-costs',
       });
     }
   }

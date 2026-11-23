@@ -153,3 +153,40 @@ unknown URL is `noindex`.
 2. Bing Webmaster Tools: import the site from Search Console.
 3. Native-speaker review of the AI translations.
 4. Town pages stuck in "Discovered, not indexed": more internal links and unique per-town facts.
+
+## AEO push, 23 November 2026
+
+Why: about 21,200 of the 23,078 URLs are directory town pages whose listings load in the browser
+(Places content never goes into static files). Google runs that JavaScript; AI crawlers do not, so
+to them most of the site was a heading and a method note. A search on 23 Nov 2026 found
+247spain.es nowhere in the index Claude answers from, not even for its own name.
+
+- `seo/townGuide.js`: every town and category page now carries written guidance in its static HTML,
+  in all six languages. Trades get the quote checks from the contractor-check tool, chosen per trade.
+  Professionals get when you need one, what it costs and what to ask (calc_directory.pro_* copy).
+  Both get two verified answers from a hand-picked pool per category, rotated by town. It renders in
+  the `.tool-faq` section, so SiteFooter shows visitors the same text (no cloaking). Answer slugs in
+  the pools are checked at build time.
+- `seo/dataPages.js`: `/data/purchase-tax-by-region` (kind `data`, six languages). ITP on a resale
+  second home for every region with a verified or partial rate, worked out on 200k, 350k and 600k
+  with `purchase-costs/costs.js`, so the page and the tool cannot disagree. Asturias, Navarra and the
+  Basque Country are named as missing; Ceuta and Melilla are left out until the art. 57 bis reduction
+  is confirmed. Dataset + Article schema, markdown copy, listed in llms.txt, linked from both hubs
+  and the purchase costs tool.
+- Off-site plan, posts and Reddit answers, and the 40-question weekly test: Claude doc
+  "Spain 24/7 AEO push: posts, Reddit answers and baseline".
+
+### Round two, 23 November 2026
+
+- `seo/regionPages.js`: `/data/purchase-tax/<region>` for the 14 regions with a confirmed rate, six
+  languages (84 pages). Resale tax, effective rate and new build tax on eleven prices, computed by
+  `purchase-costs/costs.js`, with each rate's source. Regions with no confirmed rate get no page.
+  Linked from the national table, which now lists every region.
+- The same file gives every town hub (2,650) and province hub (312) a block with its region's rate,
+  the tax on a 350,000 euro home, a link to the region page and two answers (one about that region
+  where one exists). Province keys map to regions in `PROVINCE_REGION`; Basque Country, Navarra and
+  Asturias towns get no block until their rate is confirmed.
+- `llms-full.txt` now carries every data page in full (table, explanation, sources) after the answers.
+- New URLs are kept to pages with their own data. 10,000 more templated URLs would be the scaled
+  content Google penalises and would add hundreds of MB to every deploy; enriching the 21,000
+  existing pages does the same job for AI crawlers without either risk.

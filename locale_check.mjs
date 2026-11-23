@@ -9,7 +9,7 @@ import { buildRoutes } from './seo/routes.js';
 import { loadTools } from './seo/tools.mjs';
 
 const LOCALES = ['en', 'no', 'sv', 'de', 'fr', 'nl'];
-const MUST = new Set(['home', 'tool', 'answers-hub', 'answer', 'guides-hub', 'guide', 'about']);
+const MUST = new Set(['home', 'tool', 'answers-hub', 'answer', 'guides-hub', 'guide', 'about', 'data']);
 let pass = 0, fail = 0;
 const ok = (n, c, x = '') => c ? pass++ : (fail++, fail <= 40 && console.log('FAIL', n, x));
 

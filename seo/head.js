@@ -39,7 +39,7 @@ export function buildHead(route, { assets = '', group = '' } = {}) {
     : '<meta name="robots" content="index, follow, max-image-preview:large" />');
   out.push(`<link rel="canonical" href="${escapeHtml(url)}" />`);
   // The plain text copy of this page, for AI agents (written by seo/prerender.mjs).
-  if (['answer', 'guide', 'answers-hub', 'guides-hub', 'about'].includes(route.kind)) {
+  if (['answer', 'guide', 'answers-hub', 'guides-hub', 'about', 'data'].includes(route.kind)) {
     out.push(`<link rel="alternate" type="text/markdown" href="${escapeHtml(url)}.md" />`);
   }
 
@@ -157,7 +157,7 @@ export function buildHead(route, { assets = '', group = '' } = {}) {
     });
   }
 
-  if (route.kind === 'answer' || route.kind === 'guide') {
+  if (route.kind === 'answer' || route.kind === 'guide' || route.kind === 'data') {
     const article = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -184,6 +184,24 @@ export function buildHead(route, { assets = '', group = '' } = {}) {
       }));
     }
     blocks.push(article);
+  }
+
+  // A data page is also a dataset: the table is the thing worth citing.
+  if (route.kind === 'data') {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: route.h1,
+      description: route.description,
+      url,
+      inLanguage: HREFLANG[route.locale],
+      creator: { '@id': `${SITE_ORIGIN}/#organization` },
+      isAccessibleForFree: true,
+      ...(route.lastChecked ? { dateModified: route.lastChecked } : {}),
+      spatialCoverage: { '@type': 'Place', name: 'Spain' },
+      ...(Array.isArray(route.citations) && route.citations.length
+        ? { isBasedOn: route.citations.filter(c => c.url).map(c => c.url) } : {}),
+    });
   }
 
   if (Array.isArray(route.breadcrumbs) && route.breadcrumbs.length > 1) {

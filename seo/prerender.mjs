@@ -58,6 +58,18 @@ export function staticBlock(route) {
       `<li><a href="${escapeHtml(l.url)}" rel="noopener">${escapeHtml(l.text)}</a></li>`).join('') + '</ul></div>');
   }
 
+  // A data page's table (seo/dataPages.js), as a real HTML table so it can be lifted as one.
+  if (route.table && Array.isArray(route.table.rows)) {
+    const tb = route.table;
+    parts.push('<table class="data-table">'
+      + (tb.caption ? `<caption>${escapeHtml(tb.caption)}</caption>` : '')
+      + '<thead><tr>' + tb.head.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('') + '</tr></thead>'
+      + '<tbody>' + tb.rows.map(r => '<tr>' + r.map((c, i) => i === 0
+        ? `<th scope="row">${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`).join('') + '</tr>').join('') + '</tbody>'
+      + '</table>');
+    if (tb.foot) parts.push(`<p class="data-foot">${escapeHtml(tb.foot)}</p>`);
+  }
+
   // A guide's body: real headed sections of prose, then the sources it rests on.
   if (Array.isArray(route.body) && route.body.length) {
     parts.push('<section class="guide-body">');
@@ -77,11 +89,43 @@ export function staticBlock(route) {
     parts.push('</section>');
   }
 
+  // A data page has no body, so its sources print here.
+  if (route.kind === 'data' && route.sources && route.sources.length) {
+    parts.push(`<h2>${escapeHtml(route.sourcesLabel || 'Sources')}</h2>`);
+    for (const src of route.sources) {
+      const t = escapeHtml(typeof src === 'string' ? src : src.text);
+      parts.push(src.url
+        ? `<p class="guide-source"><a href="${escapeHtml(src.url)}" rel="noopener">${t}</a></p>`
+        : `<p class="guide-source">${t}</p>`);
+    }
+  }
+
   // A tool page's questions: the reader's question as a heading, the verified short answer
   // right under it, and a link to the full answer and its sources.
   if (Array.isArray(route.faq) && route.faq.length) {
     parts.push('<section class="tool-faq">' + route.faq.map(f =>
       `<h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p><p><a href="${escapeHtml(f.href)}">${escapeHtml(b.more)}</a></p>`).join('') + '</section>');
+  }
+
+  // A directory page's written guidance (seo/townGuide.js): what to check before hiring, then two
+  // verified answers. Same .tool-faq section, so SiteFooter shows visitors the same text.
+  if (route.townGuide && (route.townGuide.blocks.length || route.townGuide.faq.length)) {
+    const g = route.townGuide;
+    const out = [];
+    for (const blk of g.blocks) {
+      out.push(`<h2>${escapeHtml(blk.h2)}</h2>`);
+      for (const p of blk.p || []) out.push(`<p>${escapeHtml(p)}</p>`);
+      if (blk.items && blk.items.length) {
+        out.push('<ul>' + blk.items.map(it => it.a
+          ? `<li><strong>${escapeHtml(it.q)}</strong> ${escapeHtml(it.a)}</li>`
+          : `<li>${escapeHtml(it.q)}</li>`).join('') + '</ul>');
+      }
+      if (blk.link && blk.link.label) out.push(`<p><a href="${escapeHtml(blk.link.href)}">${escapeHtml(blk.link.label)}</a></p>`);
+    }
+    for (const f of g.faq) {
+      out.push(`<h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p><p><a href="${escapeHtml(f.href)}">${escapeHtml(b.more)}</a></p>`);
+    }
+    parts.push('<section class="tool-faq">' + out.join('') + '</section>');
   }
 
   if (route.links && route.links.length) {
@@ -125,7 +169,7 @@ function extractAssets(template) {
 // the about page. An AI agent fetching /answers/<slug>.md gets the same words as the HTML page,
 // without navigation or scripts, plus the canonical URL and the date the facts were checked.
 // Each HTML page points at its copy with <link rel="alternate" type="text/markdown">.
-export const MARKDOWN_KINDS = new Set(['answer', 'guide', 'answers-hub', 'guides-hub', 'about']);
+export const MARKDOWN_KINDS = new Set(['answer', 'guide', 'answers-hub', 'guides-hub', 'about', 'data']);
 const mdPath = p => (p === '/' ? '/index' : p) + '.md';
 export { mdPath };
 
@@ -139,6 +183,15 @@ function toMarkdown(route) {
   for (const p of route.intro || []) out.push(p, '');
   for (const l of route.sourceLinks || []) out.push(`- [${l.text}](${l.url})`);
   if ((route.sourceLinks || []).length) out.push('');
+  if (route.table && Array.isArray(route.table.rows)) {
+    const tb = route.table;
+    const cell = c => String(c).replace(/\|/g, '\\|');
+    if (tb.caption) out.push(`**${tb.caption}**`, '');
+    out.push(`| ${tb.head.map(cell).join(' | ')} |`, `|${tb.head.map(() => ' --- ').join('|')}|`);
+    for (const r of tb.rows) out.push(`| ${r.map(cell).join(' | ')} |`);
+    out.push('');
+    if (tb.foot) out.push(tb.foot, '');
+  }
   for (const sec of route.body || []) {
     out.push(`## ${sec.h2}`, '');
     for (const p of sec.paras || []) out.push(p, '');

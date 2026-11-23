@@ -33,6 +33,7 @@ const english = routes.filter(r => r.locale === 'en');
 const toolRoutes = english.filter(r => r.kind === 'tool');
 const answerRoutes = english.filter(r => r.kind === 'answer');
 const guideRoutes = english.filter(r => r.kind === 'guide');
+const dataRoutes = english.filter(r => r.kind === 'data');
 
 const freshest = lastCheckedOf(ANSWERS.flatMap(a => a.rules)) || '';
 
@@ -51,7 +52,11 @@ ${abs('/answers/tax-on-a-spanish-property-you-do-not-rent-out.md')}.
 The site is published in English, Norwegian, Swedish, German, French and Dutch. Add the
 language code to the path for a translated page, for example ${abs('/de/answers')}.
 
-${guideRoutes.length ? `## Guides
+${dataRoutes.length ? `## Data
+Figures worked out from the verified rules, as tables with an official source for every number.
+${dataRoutes.map(r => `- [${r.h1}](${abs(r.path)}): ${r.description}`).join('\n')}
+
+` : ''}${guideRoutes.length ? `## Guides
 ${guideRoutes.map(r => `- [${r.h1}](${abs(r.path)}): ${r.description}`).join('\n')}
 
 ` : ''}## Answers
@@ -96,6 +101,15 @@ Page: ${abs(`/answers/${a.slug}`)}
 `;
 }).join('\n')}`;
 
+// The data pages in full: each table as markdown with the sentences that explain it, so an
+// assistant reading this one file has the figures and where they come from.
+const dataFull = dataRoutes.map(r => {
+  const t = r.table;
+  const rows = t ? [`| ${t.head.join(' | ')} |`, `|${t.head.map(() => ' --- ').join('|')}|`, ...t.rows.map(x => `| ${x.join(' | ')} |`)].join('\n') : '';
+  const src = (r.sources || []).map(x => x.url ? `  - ${x.text} <${x.url}>` : `  - ${x.text}`).join('\n');
+  return `## ${r.h1}\n\n${(r.intro || []).join('\n\n')}\n\n${rows}\n${t && t.foot ? `\n${t.foot}\n` : ''}\nSources:\n${src}\n\nPage: ${abs(r.path)}\n`;
+}).join('\n');
+
 writeFileSync(join(DIST, 'llms.txt'), index);
-writeFileSync(join(DIST, 'llms-full.txt'), full);
+writeFileSync(join(DIST, 'llms-full.txt'), dataFull ? `${full}\n# Data\n\n${dataFull}` : full);
 console.log(`llms: llms.txt ${index.length} bytes, llms-full.txt ${full.length} bytes, ${ANSWERS.length} answers`);
