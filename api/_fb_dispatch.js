@@ -34,6 +34,12 @@ import { nextProfilePost, profilesLeft, PROFILE_LOW } from './_fb_profiles.js';
 // To bring them back, set FB_GROUPS_ON to 1 in Vercel and redeploy; nothing else changes.
 export const facebookGroupsOn = () => process.env.FB_GROUPS_ON === '1';
 
+// 23 November 2026: Pratik paused every email to Poornima for a while. The daily task email
+// (persona profile post + WhatsApp channel post) does not go out and nothing is marked sent,
+// so the queue picks up where it stopped. To bring it back, set POORNIMA_EMAILS_ON to 1 in
+// Vercel and redeploy.
+export const poornimaEmailsOn = () => process.env.POORNIMA_EMAILS_ON === '1';
+
 const truthy = (v) => v === true || v === 1 || v === '1' || v === 'true';
 
 export default async function handler(req, res) {
@@ -45,7 +51,7 @@ export default async function handler(req, res) {
   const force = truthy(q.force) || truthy(body.force);
   const today = new Date().toISOString().slice(0, 10);
 
-  const daily = await dailyTasks(today, { dry, force });
+  const daily = poornimaEmailsOn() ? await dailyTasks(today, { dry, force }) : { paused: true };
   const fbOn = facebookGroupsOn();
   const facebook = fbOn ? await facebookPost(req, res, today, { dry, force }) : { paused: true };
   if (res.headersSent) return;
