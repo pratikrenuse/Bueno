@@ -29,7 +29,7 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model:      'claude-sonnet-4-20250514',
+        model:      'claude-sonnet-5-5',
         max_tokens: 500,
         system: `You are a Spanish property tax expert writing a personalised summary for a foreign property owner in Spain.
 Write in a warm, calm, professional tone. Be specific and concrete about their situation.
