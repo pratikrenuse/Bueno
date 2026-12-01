@@ -71,9 +71,10 @@ const WINDOW_DAYS = 14;
 // ---------------------------------------------------------------- Supabase REST
 
 function sb() {
-  const url = process.env.SUPABASE_URL;
+  // Same lookup as api/_fb_db.js and api/_social_db.js: production only has VITE_SUPABASE_URL.
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
-  if (!url) throw new Error('Missing env var: SUPABASE_URL');
+  if (!url) throw new Error('Missing env var: SUPABASE_URL (or VITE_SUPABASE_URL)');
   if (!key) throw new Error('Missing env var: SUPABASE_SERVICE_KEY');
   return async (path, { method = 'GET', body, prefer } = {}) => {
     const r = await fetch(`${url.replace(/\/+$/, '')}/rest/v1/${path}`, {
@@ -224,7 +225,8 @@ async function sweep(db) {
 
 async function health(db) {
   const env = {};
-  for (const k of ['SUPABASE_URL', 'SUPABASE_SERVICE_KEY', 'RESEND_API_KEY', 'RESEND_FROM', 'INTERNAL_PASSCODE']) {
+  env.SUPABASE_URL = !!(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL);
+  for (const k of ['SUPABASE_SERVICE_KEY', 'RESEND_API_KEY', 'RESEND_FROM', 'INTERNAL_PASSCODE']) {
     env[k] = !!process.env[k];
   }
   const tables = {};
