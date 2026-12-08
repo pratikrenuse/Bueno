@@ -1,10 +1,10 @@
 // One serverless function for the estate-agent voice agent test page (/internal-calls).
 //
 //   GET  /api/calls?action=health   checks the env var and that ElevenLabs answers   (passcode)
-//   POST /api/calls?action=call     Maria calls the number given                     (passcode)
+//   POST /api/calls?action=call     English Maria calls the number given               (open)
 //
-// The passcode is INTERNAL_PASSCODE, sent in the x-passcode header, same as the other
-// internal pages. The ElevenLabs key lives only in Vercel as ELEVENLABS_API_KEY.
+// The call action is deliberately open (no passcode) for a 1-2 day team test, at Pratik's
+// request. Delete this file and internal-calls/ when the test is over. The ElevenLabs key lives only in Vercel as ELEVENLABS_API_KEY.
 // Agent and phone-number IDs are not secret, so they are kept here.
 
 const AGENTS = {
@@ -46,16 +46,15 @@ async function readBody(req) {
 
 export default async function handler(req, res) {
   try {
-    const pass = process.env.INTERNAL_PASSCODE;
     const key = process.env.ELEVENLABS_API_KEY;
-    if (!pass) return json(res, 500, { error: 'INTERNAL_PASSCODE is not set in Vercel.' });
-    const given = req.headers['x-passcode'] || (req.query && req.query.pass);
-    if (given !== pass) return json(res, 401, { error: 'That passcode was not accepted.' });
     if (!key) return json(res, 500, { error: 'ELEVENLABS_API_KEY is not set in Vercel. Add it and redeploy.' });
 
     const a = action(req);
 
     if (a === 'health') {
+      const pass = process.env.INTERNAL_PASSCODE;
+      const given = req.headers['x-passcode'] || (req.query && req.query.pass);
+      if (!pass || given !== pass) return json(res, 401, { error: 'That passcode was not accepted.' });
       const r = await fetch(`${API}/phone-numbers/${PHONE_NUMBER_ID}`, { headers: { 'xi-api-key': key } });
       const text = await r.text();
       let body = {}; try { body = JSON.parse(text); } catch {}
@@ -72,9 +71,9 @@ export default async function handler(req, res) {
       if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' });
       const b = await readBody(req);
       const to = normalisePhone(b.phone);
-      if (!to) return json(res, 400, { error: 'Please enter the number with the country code, for example +47 912 34 567.' });
-      const agent = AGENTS[String(b.lang || 'no').toLowerCase()];
-      if (!agent) return json(res, 400, { error: 'Pick Norwegian or English.' });
+      if (!to) return json(res, 400, { error: 'Please enter the number with the country code, for example +44 7700 900123.' });
+      // Temporary open test page: English Maria only, no passcode.
+      const agent = AGENTS.en;
 
       const r = await fetch(`${API}/twilio/outbound-call`, {
         method: 'POST',

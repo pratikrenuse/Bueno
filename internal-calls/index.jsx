@@ -1,6 +1,6 @@
 // Internal test page for the estate-agent voice agent ("Maria from Bueno").
 // No meta.js on purpose, so it never shows as a card on the home page.
-// A team member enters the passcode and their own number, picks a language, and Maria
+// A team member enters their own number and English Maria
 // calls them within a few seconds. The work happens in api/calls.js.
 import React, { useState } from 'react';
 
@@ -11,8 +11,6 @@ const S = {
   p: { margin: '0 0 20px', color: '#333', fontSize: 15, lineHeight: 1.55 },
   label: { display: 'block', margin: '16px 0 6px', color: '#010221', fontSize: 14 },
   input: { width: '100%', padding: 14, fontSize: 17, border: '1px solid #bbb', borderRadius: 8, boxSizing: 'border-box', fontFamily: 'inherit' },
-  row: { display: 'flex', gap: 10 },
-  choice: (on) => ({ flex: 1, padding: 14, fontSize: 16, borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit', border: on ? '2px solid #5B7FCC' : '1px solid #bbb', background: on ? '#CBEFFF' : '#fff', color: '#010221' }),
   btn: (off) => ({ marginTop: 22, width: '100%', minHeight: 54, padding: 16, fontSize: 18, background: off ? '#9aa9cf' : '#5B7FCC', color: '#fff', border: 0, borderRadius: 8, cursor: off ? 'default' : 'pointer', fontFamily: 'inherit' }),
   ok: { margin: '18px 0 0', padding: 14, background: '#eef9f1', border: '1px solid #9fd4ad', borderRadius: 8, color: '#163a20', fontSize: 15, lineHeight: 1.5 },
   err: { margin: '18px 0 0', padding: 14, background: '#fdeeee', border: '1px solid #e3a3a3', borderRadius: 8, color: '#6b1414', fontSize: 15, lineHeight: 1.5 },
@@ -20,9 +18,7 @@ const S = {
 };
 
 export default function InternalCalls() {
-  const [pass, setPass] = useState('');
   const [phone, setPhone] = useState('');
-  const [lang, setLang] = useState('no');
   const [busy, setBusy] = useState(false);
   const [ok, setOk] = useState('');
   const [err, setErr] = useState('');
@@ -32,8 +28,8 @@ export default function InternalCalls() {
     try {
       const r = await fetch('/api/calls?action=call', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-passcode': pass },
-        body: JSON.stringify({ phone, lang }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone }),
       });
       const text = await r.text();
       let j = {};
@@ -46,7 +42,7 @@ export default function InternalCalls() {
     setBusy(false);
   };
 
-  const off = busy || !pass || !phone;
+  const off = busy || !phone;
 
   return (
     <div style={S.page}>
@@ -57,17 +53,8 @@ export default function InternalCalls() {
           and she will call you, so you can hear exactly what an agent hears.
         </p>
 
-        <label style={S.label} htmlFor="pass">Team passcode</label>
-        <input id="pass" style={S.input} type="password" value={pass} onChange={e => setPass(e.target.value)} autoComplete="current-password" />
-
         <label style={S.label} htmlFor="phone">Your phone number, with country code</label>
-        <input id="phone" style={S.input} type="tel" inputMode="tel" placeholder="+47 912 34 567" value={phone} onChange={e => setPhone(e.target.value)} />
-
-        <label style={S.label}>Language</label>
-        <div style={S.row}>
-          <button type="button" style={S.choice(lang === 'no')} onClick={() => setLang('no')}>Norwegian</button>
-          <button type="button" style={S.choice(lang === 'en')} onClick={() => setLang('en')}>English</button>
-        </div>
+        <input id="phone" style={S.input} type="tel" inputMode="tel" placeholder="+44 7700 900123" value={phone} onChange={e => setPhone(e.target.value)} />
 
         <button type="button" style={S.btn(off)} disabled={off} onClick={callMe}>
           {busy ? 'Starting the call...' : 'Call me now'}
