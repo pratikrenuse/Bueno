@@ -1,15 +1,16 @@
-// One serverless function for the estate-agent voice agent test page (/internal-calls).
+// One serverless function for the estate-agent voice agent test pages (/internal-call-paul, /internal-call-maria).
 //
 //   GET  /api/calls?action=health   checks the env var and that ElevenLabs answers   (passcode)
-//   POST /api/calls?action=call     English Maria calls the number given               (open)
+//   POST /api/calls?action=call     {phone, agent: paul|maria} calls the number given (open)
 //
 // The call action is deliberately open (no passcode) for a 1-2 day team test, at Pratik's
-// request. Delete this file and internal-calls/ when the test is over. The ElevenLabs key lives only in Vercel as ELEVENLABS_API_KEY.
+// request. Delete this file, CallTester.jsx and the internal-call*/ folders when the test is over. The ElevenLabs key lives only in Vercel as ELEVENLABS_API_KEY.
 // Agent and phone-number IDs are not secret, so they are kept here.
 
 const AGENTS = {
+  paul: { id: 'agent_3701m8yejha2f2pv9w2ctf897f1m', label: 'Paul' },   // Felix voice clone
+  maria: { id: 'agent_8701m9aa88zbep1vfys534268ye0', label: 'Maria' }, // Vega voice
   no: { id: 'agent_2701m8yft9wvfa5rf4d46206aw9w', label: 'Norwegian Maria' },
-  en: { id: 'agent_3701m8yejha2f2pv9w2ctf897f1m', label: 'English Maria' },
 };
 const PHONE_NUMBER_ID = 'phnum_5001m8yf8gssev6rjwsbdag9tf8v'; // +44 7915 900106, Twilio
 const API = 'https://api.elevenlabs.io/v1/convai';
@@ -72,8 +73,9 @@ export default async function handler(req, res) {
       const b = await readBody(req);
       const to = normalisePhone(b.phone);
       if (!to) return json(res, 400, { error: 'Please enter the number with the country code, for example +44 7700 900123.' });
-      // Temporary open test page: English Maria only, no passcode.
-      const agent = AGENTS.en;
+      // Temporary open test pages (/internal-call-paul, /internal-call-maria), no passcode.
+      const agent = AGENTS[String(b.agent || 'paul').toLowerCase()];
+      if (!agent) return json(res, 400, { error: 'Unknown agent.' });
 
       const r = await fetch(`${API}/twilio/outbound-call`, {
         method: 'POST',
