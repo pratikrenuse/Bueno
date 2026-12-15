@@ -109,12 +109,12 @@ const T = { no: 'N', sv: 'S', de: 'D', fr: 'F', nl: 'NL' };
 const { DAILY_TO, DAILY_CC } = await import('./api/_fb_email.js');
 const handDay = Object.keys(CHANNEL_POSTS).sort().pop();
 ok('the hand-written days are no longer sent', channelPostFor(handDay) === null);
-setNow('2031-03-10T01:30:00Z');
+setNow('2031-03-11T01:30:00Z');
 {
   const tables = { fb_posts: [], persona_posts: [], news_items: [
     story({ id: 'old', received_on: '2031-02-01', score: 5, en: 'Too old.' }),
-    story({ id: 'p0', received_on: '2031-03-08', score: 5, en: 'Older story.' }),
-    story({ id: 'p1', received_on: '2031-03-09', score: 4, en: 'Newest story.' }),
+    story({ id: 'p0', received_on: '2031-03-09', score: 5, en: 'Older story.' }),
+    story({ id: 'p1', received_on: '2031-03-10', score: 4, en: 'Newest story.' }),
   ], wa_channel_sends: [] };
   const calls = fakeDb(tables);
   const res = makeRes();
@@ -122,7 +122,7 @@ setNow('2031-03-10T01:30:00Z');
   const m = mails(calls);
   const task = m.find(x => /Today's tasks/.test(x.subject));
   ok('the newest kept story goes out by itself', task && task.html.includes('Newest story.') && !task.html.includes('Older story.'), JSON.stringify(res.body));
-  ok('it was approved and translated on the way', tables.news_items[2].status === 'used' && tables.news_items[2].used_on === '2031-03-10' && tables.news_items[2].translations && tables.news_items[2].translations.no === 'Norsk tekst.');
+  ok('it was approved and translated on the way', tables.news_items[2].status === 'used' && tables.news_items[2].used_on === '2031-03-11' && tables.news_items[2].translations && tables.news_items[2].translations.no === 'Norsk tekst.');
   ok('a story older than two weeks is never picked', tables.news_items[0].status === 'pending');
   ok('the day is recorded', tables.wa_channel_sends.length === 1 && tables.wa_channel_sends[0].news_id === 'p1');
   ok('To the publisher, Pratik in CC, nobody else', task && task.to.join() === DAILY_TO.join() && task.cc.join() === DAILY_CC.join() && !task.bcc && DAILY_TO.length === 1 && DAILY_CC.length === 1 && /pratik/.test(DAILY_CC[0]) && !/john/.test(JSON.stringify(task)));
@@ -130,14 +130,14 @@ setNow('2031-03-10T01:30:00Z');
 }
 
 // --- 2. The deck: review, approve, photo, undo, skip ------------------------------------
-setNow('2031-03-10T15:00:00Z');
+setNow('2031-03-11T15:00:00Z');
 {
   const tables = {
     news_items: [
-      story({ id: 'r1', received_on: '2031-03-10', score: 5, en: 'Newest story.' }),
-      story({ id: 'r2', received_on: '2031-03-09', score: 4, en: 'Second story.' }),
+      story({ id: 'r1', received_on: '2031-03-11', score: 5, en: 'Newest story.' }),
+      story({ id: 'r2', received_on: '2031-03-10', score: 4, en: 'Second story.' }),
       story({ id: 'old', received_on: '2031-02-01', score: 5, en: 'Too old.' }),
-      story({ id: 'dropped', received_on: '2031-03-10', keep: false, status: 'skipped' }),
+      story({ id: 'dropped', received_on: '2031-03-11', keep: false, status: 'skipped' }),
     ],
     wa_channel_sends: [],
   };
@@ -172,7 +172,7 @@ setNow('2031-03-10T15:00:00Z');
   ok('approving works', ap.body.ok && tables.news_items[1].status === 'approved', JSON.stringify(ap.body));
   ok('approving translates it into the five other languages', ['no', 'sv', 'de', 'fr', 'nl'].every(l => tables.news_items[1].translations[l]) && calls.some(c => c.url.includes('api.anthropic.com')));
   ok('approving sends nothing', mails(calls).length === 0);
-  setNow('2031-03-10T15:05:00Z');
+  setNow('2031-03-11T15:05:00Z');
   const ap1 = makeRes();
   await fbRouter(req('/api/fb?action=channels', { method: 'POST', body: { id: 'r1', action: 'approve' } }), ap1);
   ok('approving fixes the photo shown in the deck', !!tables.news_items[0].channel_image);
@@ -194,11 +194,11 @@ setNow('2031-03-10T15:00:00Z');
 }
 
 // --- 3. Stories already approved go first -----------------------------------------------
-setNow('2031-03-11T01:30:00Z');
+setNow('2031-03-13T01:30:00Z');
 {
   const news = [
-    story({ id: 'a1', received_on: '2031-03-09', status: 'approved', decided_at: '2031-03-10T10:00:00Z', translations: T, en: 'First approved.', channel_image: P1 }),
-    story({ id: 'a2', received_on: '2031-03-10', status: 'approved', decided_at: '2031-03-10T11:00:00Z', translations: T, en: 'Second approved.', channel_image: P2 }),
+    story({ id: 'a1', received_on: '2031-03-10', status: 'approved', decided_at: '2031-03-11T10:00:00Z', translations: T, en: 'First approved.', channel_image: P1 }),
+    story({ id: 'a2', received_on: '2031-03-11', status: 'approved', decided_at: '2031-03-11T11:00:00Z', translations: T, en: 'Second approved.', channel_image: P2 }),
   ];
   const tables = { fb_posts: [], persona_posts: [], news_items: news, wa_channel_sends: [] };
   const calls = fakeDb(tables);
@@ -215,21 +215,21 @@ setNow('2031-03-11T01:30:00Z');
   ok('it opens Hi, and names nobody', task && /Hi,/.test(task.html) && !/Hi (Agent|P),/.test(task.html) && !/Poornima/i.test(task.html + task.subject));
   ok('no euro sign in the subject', task && !/€/.test(task.subject));
   ok('the WhatsApp part never mentions Bueno', task && wa && !/bueno/i.test(wa));
-  ok('the post is marked sent', news[0].status === 'used' && news[0].used_on === '2031-03-11' && news[1].status === 'approved');
+  ok('the post is marked sent', news[0].status === 'used' && news[0].used_on === '2031-03-13' && news[1].status === 'approved');
   ok('the day is recorded with its photo', tables.wa_channel_sends.length === 1 && tables.wa_channel_sends[0].news_id === 'a1' && tables.wa_channel_sends[0].texts.image.includes(P1));
 
   const before = mails(calls).length;
-  setNow('2031-03-11T12:00:00Z');
+  setNow('2031-03-13T12:00:00Z');
   await fbRouter(cron(), makeRes());
   ok('the second run that day sends nothing more', mails(calls).length === before);
 
-  setNow('2031-03-12T01:30:00Z');
+  setNow('2031-03-15T01:30:00Z');
   await fbRouter(cron(), makeRes());
-  ok('the next day takes the next approved post', mails(calls).some(x => /Today's tasks/.test(x.subject) && x.html.includes('Second approved.')));
+  ok('the next posting day takes the next approved post', mails(calls).some(x => /Today's tasks/.test(x.subject) && x.html.includes('Second approved.')));
 }
 
 // --- 4. No story at all: an evergreen post still goes -------------------------------------
-setNow('2031-03-13T01:30:00Z');
+setNow('2031-03-17T01:30:00Z');
 {
   const tables = { fb_posts: [], persona_posts: [], news_items: [], wa_channel_sends: [] };
   const calls = fakeDb(tables);
@@ -241,19 +241,32 @@ setNow('2031-03-13T01:30:00Z');
   ok('a ready-written post goes into the channels', task && /WhatsApp channels/.test(task.subject) && w && w.source === 'written', JSON.stringify(res.body));
   ok('in all six languages with a folder photo', w && ['en', 'no', 'sv', 'de', 'fr', 'nl'].every(l => w.texts[l]) && isChannelPhoto(w.texts.image));
   ok('the evergreen text names no company and has no link', w && ['en', 'no', 'sv', 'de', 'fr', 'nl'].every(l => !/bueno|24\/7|https?:/i.test(w.texts[l])));
-  setNow('2031-03-14T01:30:00Z');
+  setNow('2031-03-19T01:30:00Z');
   await fbRouter(cron(), makeRes());
-  ok('the next day is a different post', tables.wa_channel_sends.length === 2 && tables.wa_channel_sends[1].title !== w.title);
+  ok('the next posting day is a different post', tables.wa_channel_sends.length === 2 && tables.wa_channel_sends[1].title !== w.title);
+}
+
+// --- 4b. An engagement day carries no channel post ----------------------------------------
+setNow('2031-03-18T01:30:00Z');
+{
+  const news = [story({ id: 'e1', received_on: '2031-03-17', status: 'approved', decided_at: '2031-03-17T10:00:00Z', translations: T, en: 'Waiting story.', channel_image: P1 })];
+  const tables = { fb_posts: [], persona_posts: [], news_items: news, wa_channel_sends: [] };
+  const calls = fakeDb(tables);
+  const res = makeRes();
+  await fbRouter(cron(), res);
+  const task = mails(calls).find(x => /Today's tasks/.test(x.subject));
+  ok('an engagement day sends the engagement tasks only', task && /engagement day/.test(task.subject) && !task.html.includes('Waiting story.') && tables.wa_channel_sends.length === 0, JSON.stringify(res.body.daily));
+  ok('the approved story waits for the next posting day', news[0].status === 'approved');
 }
 
 // --- 5. The Facebook group posts are paused -----------------------------------------------
-setNow('2031-03-10T12:00:00Z');
+setNow('2031-03-11T12:00:00Z');
 {
   const { QUEUE_ORDER } = await import('./api/_fb_content.js');
   const { hashOf } = await import('./api/_fb_translate.js');
   const fbT = { no: 'Norsk.', sv: 'Svensk.', da: 'Dansk.', de: 'Deutsch.', fr: 'Français.', nl: 'Nederlands.' };
   const fb = [{ id: 'p1', idea_key: QUEUE_ORDER[0], status: 'approved', post_text: 'Facebook text here.', translations: fbT, translations_of: hashOf('Facebook text here.') }];
-  const tables = { fb_posts: fb, persona_posts: [], news_items: [], wa_channel_sends: [{ day: '2031-03-10', source: 'news', texts: { en: 'x' } }] };
+  const tables = { fb_posts: fb, persona_posts: [], news_items: [], wa_channel_sends: [{ day: '2031-03-11', source: 'news', texts: { en: 'x' } }] };
   const calls = fakeDb(tables);
   const res = makeRes();
   await fbRouter(cron(), res);

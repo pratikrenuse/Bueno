@@ -24,6 +24,7 @@ import { TRANSLATION_LANGS, LANG_NAME, LANGS, commentFor } from './_fb_content.j
 import { ACCOUNT, GROUPS, groupsFor, perDay, DAILY_START, MAX_PER_DAY } from './_fb_groups.js';
 import { cardFor, isCard } from './_fb_images.js';
 import { LANGS7, LANG_LABEL, PROFILES, captionFor, xTextFor, videoUrl, posterUrl } from './_fb_profiles.js';
+import { addDays, dayType } from './_fb_calendar.js';
 import { CHANNEL_LANGS, CHANNEL_NAME, channelPostFor, agentPostFor, hubPostFor, AGENT_COMMENT, AGENT_GROUPS_PER_DAY } from './_fb_whatsapp.js';
 
 const PUBLISHER = 'poornimanirwal@gmail.com';
@@ -317,8 +318,8 @@ function accountRows(lang) {
   return `<table cellpadding="0" cellspacing="0" style="margin:6px 0 0">
           ${row(`Instagram ${a.instagram.n}`, `@${a.instagram.handle}`, a.instagram.login, a.instagram.note)}
           ${row(`Facebook ${a.facebook.n}`, a.facebook.name, a.facebook.login)}
-          ${row(`LinkedIn ${a.linkedin.n}`, a.linkedin.name, a.linkedin.login)}
           ${row(`X ${a.x.n}`, `@${a.x.handle}`, a.x.login)}
+          ${row(`LinkedIn ${a.linkedin.n}`, a.linkedin.name, a.linkedin.login, 'If this account is blocked, skip it.')}
         </table>`;
 }
 
@@ -328,7 +329,7 @@ export function profileSection(post) {
         <div style="border-top:3px solid #C9A96E;margin:8px 0 0;padding-top:18px">
           <p style="margin:0 0 6px;font-size:15px;font-weight:bold;color:#010221;font-family:${SANS}">Today: post on the Maria Lopez profiles</p>
           <ol style="margin:0 0 14px;padding-left:20px;font-family:${SANS};font-size:13.5px;line-height:1.6;color:#22263a">
-            <li>Each language below has its own video and its own four accounts. Use only the accounts listed under that language, and never post one language's video from another language's account.</li>
+            <li>Each language below has its own video and its own accounts on Instagram, Facebook, X and LinkedIn. Use only the accounts listed under that language, and never post one language's video from another language's account. If a LinkedIn account is blocked, skip it and post on the others.</li>
             <li>Before posting, spend a few minutes on each account using it normally: like and comment on a few posts.</li>
             <li>Download the video. On Instagram and Facebook post it as a Reel with the caption. On LinkedIn post the video with the caption. On X post the video with the short text.</li>
             <li>Copy the text exactly as written. Do not add links, emojis or extra hashtags, and do not change any words.</li>
@@ -350,13 +351,39 @@ export function profileSection(post) {
         </div>`;
 }
 
+// The engagement day (14 December 2026): no new post. Pratik's words: no list of what to do,
+// just engage everywhere, on every channel, as much as possible. The accounts are listed so
+// nothing has to be looked up.
+export function engageSection(date, { number = 1, previous = null } = {}) {
+  return `
+        <div style="border-top:3px solid #C9A96E;margin:8px 0 0;padding-top:18px">
+          <p style="margin:0 0 6px;font-size:15px;font-weight:bold;color:#010221;font-family:${SANS}">Today: engagement day, no new post</p>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#22263a;font-family:${SANS}">Engage everywhere, on every channel: Instagram, Facebook, X and LinkedIn, on all the accounts below. Follow, comment, like, reply and share, as much as possible.</p>
+          ${LANGS7.map(lang => `
+          <div style="border:1px solid #E0DFDC;border-radius:12px;padding:14px;margin:0 0 16px">
+            <p style="margin:0 0 8px;font-size:15px;font-weight:bold;color:#010221;font-family:${SANS}">${esc(LANG_LABEL[lang])}</p>
+            ${accountRows(lang)}
+          </div>`).join('')}
+        </div>`;
+}
+
 const whenOf = (date) => {
   const d = new Date(`${date}T12:00:00Z`);
   return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`;
 };
 
-export function dailyTasksBody(date, { channel = null, profile = null } = {}) {
-  const parts = [profile ? 'the profile posts' : null, channel ? 'the WhatsApp channels' : null].filter(Boolean);
+// One line at the end saying what tomorrow is, so the rhythm is always clear.
+function tomorrowLine(date) {
+  const t = dayType(addDays(date, 1));
+  if (t === 'engage') return 'Tomorrow is an engagement day: no new post, engage everywhere as much as possible.';
+  if (t === 'post') return 'Tomorrow is a posting day: a new post goes on every profile.';
+  return '';
+}
+
+export function dailyTasksBody(date, { channel = null, profile = null, engage = null } = {}) {
+  const parts = [profile ? 'the profile posts' : null, engage ? 'engagement on the profiles' : null,
+    channel ? 'the WhatsApp channels' : null].filter(Boolean);
+  const next = tomorrowLine(date);
   return `
   <div style="background:#F4F2EE;padding:24px 12px;font-family:Georgia,serif">
     <div style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #E0DFDC">
@@ -367,21 +394,28 @@ export function dailyTasksBody(date, { channel = null, profile = null } = {}) {
         <p style="margin:0 0 6px;font-size:15px;color:#010221">Hi,</p>
         <p style="margin:0 0 4px;font-size:14px;line-height:1.6;color:#22263a;font-family:${SANS}">Your tasks for today are below: ${esc(parts.join(' and '))}.</p>
         ${profileSection(profile)}
+        ${engage ? engageSection(date, engage) : ''}
         ${channel ? whatsappSection(date, channel).split('Also today: ').join('Today: ') : ''}
         <p style="margin:28px 0 8px;font-size:15px;font-weight:bold;color:#010221">When it is all done</p>
         <p style="margin:0;font-size:13.5px;line-height:1.6;color:#22263a;font-family:${SANS}">Reply to this email with one line saying the tasks are done, and list anything that failed. Send any question as a reply to this email too.</p>
+        ${next ? `<p style="margin:16px 0 0;font-size:13.5px;line-height:1.6;color:#55596b;font-family:${SANS}">${esc(next)}</p>` : ''}
       </div>
     </div>
   </div>`;
 }
 
-export async function sendDailyTasks(date, { channel = null, profile = null } = {}) {
+export function dailyTasksSubject(date, { channel = null, profile = null, engage = null } = {}) {
+  if (engage && !profile) return `Today's tasks: engagement day on the profiles (${whenOf(date)})`;
   const what = [profile ? 'profile posts' : null, channel ? 'WhatsApp channels' : null].filter(Boolean).join(' and ');
+  return `Today's tasks: ${what} (${whenOf(date)})`;
+}
+
+export async function sendDailyTasks(date, { channel = null, profile = null, engage = null } = {}) {
   return sendMail({
     to: DAILY_TO,
     cc: DAILY_CC,
-    subject: `Today's tasks: ${what} (${whenOf(date)})`,
-    html: dailyTasksBody(date, { channel, profile }),
+    subject: dailyTasksSubject(date, { channel, profile, engage }),
+    html: dailyTasksBody(date, { channel, profile, engage }),
   });
 }
 
@@ -391,8 +425,8 @@ export async function sendProfilesLow(left) {
     to: PRATIK_ONLY,
     subject: left === 0 ? 'Profile posts: the batch has run out' : `Profile posts: only ${left} day${left === 1 ? '' : 's'} left`,
     html: `<div style="font-family:${SANS};font-size:14px;line-height:1.6;color:#010221"><p>Hi Pratik,</p>
-      <p>${left === 0 ? 'Every profile post in the current batch has gone out, so tomorrow there is no profile post in the daily email.'
-        : `Only ${esc(String(left))} profile post${left === 1 ? ' is' : 's are'} left in the current batch, and one goes out each day.`}
+      <p>${left === 0 ? 'Every profile post in the current batch has gone out, so the next posting day has no profile post in the daily email.'
+        : `Only ${esc(String(left))} profile post${left === 1 ? ' is' : 's are'} left in the current batch, and one goes out every other day.`}
       Ask Claude for the next batch of Maria Lopez reels.</p>
       <p>See what is lined up: <a href="https://www.247spain.es/internal-poornima" style="color:#5B7FCC">https://www.247spain.es/internal-poornima</a></p></div>`,
   });

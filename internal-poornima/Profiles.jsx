@@ -2,10 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 
 // The profile posts view on /internal-poornima (17 November 2026).
 //
-// One post a day goes out on the 28 Maria Lopez profiles (Instagram, Facebook, LinkedIn and X,
-// seven languages each) in the daily task email, with nothing to approve. This shows what goes
-// out when, lets Pratik watch every language's reel, and park a post he does not want sent.
-// The Accounts view lists the 28 profiles and the persona each language is locked to.
+// From 15 December 2026 the days alternate: on a posting day one post goes out on the Maria Lopez
+// profiles (Instagram, Facebook, X and LinkedIn, seven languages each), and on the day
+// between, the daily task email carries engagement tasks instead. Nothing needs approving. This
+// shows the calendar, what goes out when, lets Pratik watch every language's reel, and park a
+// post he does not want sent. The Accounts view lists the profiles and each language's persona.
 // Data: /api/fb?action=profiles.
 
 const NAVY = '#010221'
@@ -114,7 +115,7 @@ export default function Profiles({ pass, mode = 'posts' }) {
     return (
       <div className="fbp-wide" style={{ paddingBottom: 40 }}>
         <p style={{ fontSize: 14, color: '#22263a', lineHeight: 1.6 }}>
-          Seven languages, four platforms each. Every language is locked to one persona, one profile picture and one language, and never changes.
+          Seven languages, four platforms each: Instagram, Facebook, X and LinkedIn (a blocked LinkedIn account is skipped). Every language is locked to one persona, one profile picture and one language, and never changes.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
           {data.accounts.map(a => (
@@ -126,7 +127,7 @@ export default function Profiles({ pass, mode = 'posts' }) {
               <table style={{ marginTop: 10, fontSize: 13, color: '#22263a', borderCollapse: 'collapse', width: '100%' }}>
                 <tbody>
                   {[['Instagram', a.instagram, `@${a.instagram.handle}`], ['Facebook', a.facebook, a.facebook.name],
-                    ['LinkedIn', a.linkedin, a.linkedin.name], ['X', a.x, `@${a.x.handle}`]].map(([p, acc, who]) => (
+                    ['X', a.x, `@${a.x.handle}`], ['LinkedIn', a.linkedin, a.linkedin.name]].map(([p, acc, who]) => (
                     <tr key={p} style={{ borderTop: '1px solid #EDEBE6' }}>
                       <td style={{ padding: '6px 8px 6px 0', fontWeight: 700, color: NAVY, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{p} {acc.n}</td>
                       <td style={{ padding: '6px 0' }}>{who}<div style={{ color: '#55596b', fontSize: 12 }}>{acc.login}</div>{acc.note && <div style={{ color: '#8a6d1f', fontSize: 12 }}>{acc.note}</div>}</td>
@@ -148,12 +149,30 @@ export default function Profiles({ pass, mode = 'posts' }) {
     <div className="fbp-wide" style={{ paddingBottom: 40 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '6px 0 14px' }}>
         <p style={{ margin: 0, fontSize: 14, color: '#22263a', lineHeight: 1.6, flex: 1 }}>
-          One post goes out every day at 7 am India time on all 28 profiles, by itself. Nothing needs approving. Park a post only if you do not want it sent.
+          Every other day is a posting day: one post goes out at 7 am India time on the Instagram, Facebook, X and LinkedIn profiles and the WhatsApp channels, by itself. The days between are engagement days. Nothing needs approving. Park a post only if you do not want it sent.
         </p>
         <button className="fbp-chip" onClick={load} disabled={busy}>{busy ? 'Refreshing...' : 'Refresh'}</button>
       </div>
       {err && <p className="fbp-err">{err}</p>}
       {data.low && <p className="fbp-err">Only {data.waiting} post{data.waiting === 1 ? '' : 's'} left in this batch. Ask Claude for the next batch of reels.</p>}
+
+      {data.calendar && <>
+        <h2 style={{ fontSize: 17, color: NAVY, margin: '18px 0 10px' }}>The next 30 days</h2>
+        <div style={{ background: '#fff', border: '1px solid #E0DFDC', borderRadius: 12, overflow: 'auto', marginBottom: 8 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5, color: '#22263a' }}>
+            <tbody>
+              {data.calendar.map(d => (
+                <tr key={d.date} style={{ borderTop: '1px solid #EDEBE6', background: d.date === data.today ? '#F4F7FD' : 'transparent' }}>
+                  <td style={{ padding: '8px 12px', whiteSpace: 'nowrap', fontWeight: 600, color: NAVY }}>{day(d.date)}</td>
+                  <td style={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>{d.type === 'post' ? pill(`Posting day ${d.number}`, '#CBEFFF', NAVY) : d.type === 'engage' ? pill(`Engagement day ${d.number}`, '#F3EEE3', '#6b5320') : pill('Nothing', '#EEE', '#555')}</td>
+                  <td style={{ padding: '8px 12px' }}>{d.type === 'post' ? (d.hook || 'No post left in the batch, only the WhatsApp channels') : d.type === 'engage' ? 'Engage everywhere, as much as possible' : ''}</td>
+                  <td style={{ padding: '8px 12px', whiteSpace: 'nowrap', color: '#55596b' }}>{d.status === 'sent' ? 'Sent' : d.status === 'parked' ? 'Parked' : d.status === 'past' ? '' : 'Goes out by itself'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>}
 
       <h2 style={{ fontSize: 17, color: NAVY, margin: '18px 0 10px' }}>Coming up ({waiting.length})</h2>
       {waiting.length === 0 && <p style={{ fontSize: 14, color: '#22263a' }}>Nothing is left in this batch.</p>}

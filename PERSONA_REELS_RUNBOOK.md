@@ -4,12 +4,12 @@ Set up on 17 November 2026. Deck: `/internal-poornima` (Profile posts and Accoun
 
 ## What goes out
 
-Every day, one post goes out on all 28 Maria Lopez profiles: Instagram, Facebook, LinkedIn and
-X, seven languages each (English, Norwegian, Swedish, Danish, German, French, Dutch). Each
-language gets:
+On every posting day (every other day since 16 December 2026, see below), one post goes out on
+the Maria Lopez profiles: Instagram, Facebook, X and LinkedIn (a blocked LinkedIn account is skipped), seven languages each
+(English, Norwegian, Swedish, Danish, German, French, Dutch). Each language gets:
 
-- a 12 second vertical reel: the profile's own picture and the name Maria Lopez at the top,
-  one photo of the same persona as a large card, and three lines appearing one after another;
+- a 13 second vertical reel: three moving photos of the same persona, one line of the post on
+  each, words popping in, numbers on yellow (no name, profile picture or progress bar);
 - a caption for Instagram, Facebook and LinkedIn, with three hashtags;
 - a short text for X (under 280 characters).
 
@@ -31,6 +31,29 @@ that week's idealista news in Maria's own voice (hook, what it means, what to do
 Reels: three scenes with three different photos of the same persona, moving full screen, words
 popping in one by one, numbers on yellow. Render with `node studio/personas/plan.mjs` then
 `python3 studio/personas/render_reels.py --force`, and bump REELS_VERSION in api/_fb_profiles.js.
+
+## The alternating calendar (from 16 December 2026)
+
+Pratik restarted the daily emails on 14 December 2026, with a new rhythm. `api/_fb_calendar.js`
+decides it, and nothing in Vercel needs changing:
+
+| Day | What the 07:00 India time email carries |
+|---|---|
+| Posting day (15, 17, 19 December and so on) | The next profile post (Instagram, Facebook, X and LinkedIn, seven languages) and the day's WhatsApp channel post |
+| Engagement day (16, 18, 20 December and so on) | No post. One line: engage everywhere, on every channel, as much as possible (follow, comment, like, reply, share), with every account listed. |
+
+- LinkedIn is in the posting emails again (14 December 2026). Some LinkedIn profiles are blocked;
+  the email says to skip a blocked one.
+- An engagement day is recorded in `persona_posts` as `engage-YYYY-MM-DD`, so the 12:00 UTC
+  catch-up never sends it twice, and the post queue is untouched.
+- Before 16 December 2026 nothing goes out. (Planned for 15 December, but that day was not deployed in time, so the start moved one day.)
+- Emergency stop: set `POORNIMA_EMAILS_ON` to `0` in Vercel and redeploy. Any other value, or
+  none, means the emails go out.
+- The deck's Profile posts tab shows the next 30 days.
+
+The December batch: 15 posts in `api/_fb_profiles_december.js`, one per posting day from
+16 December 2026 to 14 January 2027, written from the idealista digest of 24 November to
+14 December. The November trial batch is kept in `api/_fb_profiles_past.js`.
 
 ## The persona lock (never break it)
 
@@ -77,3 +100,14 @@ Account numbers differ per platform, so everything is matched by language.
 | What went out, what is parked | Supabase table `persona_posts` (post_key, parked, sent_on) |
 | Reels | `public/persona-reels/`, made by `studio/personas/` |
 | Fonts in the reels | Inter (SIL Open Font License), `studio/personas/fonts/` |
+
+## 3D motion on the reels (14 December 2026)
+
+Pratik approved livelier reels. Every photo scene is now a 3D camera move: `studio/personas/depth.py`
+estimates depth with MiDaS small (github.com/isl-org/MiDaS, MIT licence, CPU via onnxruntime) and moves a
+virtual camera through the photo so the woman and the foreground move against the background, with soft
+light flecks drifting through. The model (67 MB) downloads once to `studio/personas/.cache/`, which is in
+.gitignore. Needs `pip install onnxruntime opencv-python numpy`. Without onnxruntime, or with
+`REELS_FLAT=1`, the renderer falls back to the old flat zoom. An animated clip at
+`studio/personas/clips/<persona folder>/<photo>.mp4`, if one exists, still takes priority over both.
+About 25 to 45 seconds per reel. REELS_VERSION is 4 for this render.

@@ -19,6 +19,7 @@ No logo, no brand, no website. 13 seconds, 1080x1920, H.264 with a silent audio 
     python3 studio/personas/render_reels.py --only KEY --lang en   one reel
 """
 import json
+
 import math
 import os
 import re
@@ -26,6 +27,7 @@ import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -89,6 +91,23 @@ def circle(img, d):
 
 # --- Photos ------------------------------------------------------------------------------
 
+_SHADE = None
+
+
+def _shade():
+    """Darken top and bottom so white text always reads, without a box."""
+    global _SHADE
+    if _SHADE is None:
+        shade = Image.new("L", (1, H))
+        for y in range(H):
+            top = max(0.0, 1 - y / 520) * 150
+            mid = 70
+            low = max(0.0, (y - 700) / (H - 700)) * 170
+            shade.putpixel((0, y), int(min(230, mid + top + low)))
+        _SHADE = Image.merge("RGBA", [Image.new("L", (W, H), 8)] * 3 + [shade.resize((W, H))])
+    return _SHADE
+
+
 class Scene:
     """One photo, prepared once at 1.2x the frame so every frame is a cheap affine crop."""
     PAD = 1.2
@@ -97,14 +116,7 @@ class Scene:
         img = Image.open(os.path.join(ROOT, path)).convert("RGB")
         self.src = cover(img, int(W * self.PAD), int(H * self.PAD))
         self.move = move
-        # Darken top and bottom so white text always reads, without a box.
-        shade = Image.new("L", (1, H))
-        for y in range(H):
-            top = max(0.0, 1 - y / 520) * 150
-            mid = 70
-            low = max(0.0, (y - 700) / (H - 700)) * 170
-            shade.putpixel((0, y), int(min(230, mid + top + low)))
-        self.shade = Image.merge("RGBA", [Image.new("L", (W, H), 8)] * 3 + [shade.resize((W, H))])
+        self.shade = _shade()
 
     def at(self, p, punch=0.0):
         """The photo at progress p (0..1) through its scene; punch adds a quick extra zoom."""
@@ -123,6 +135,92 @@ class Scene:
         frame = frame.convert("RGBA")
         frame.alpha_composite(self.shade)
         return frame
+
+
+# --- Animated photos (14 December 2026) ---------------------------------------------------
+# Pratik wanted the reels livelier than a moving still. Each persona photo can have an animated
+# version made from it (image to video, the same woman breathing, smiling, hair in the wind),
+# kept at studio/personas/clips/<persona folder>/<photo name>.mp4. When one exists the scene
+# plays it instead of the still; when it does not, the still is used exactly as before.
+
+CLIPS = os.path.join(HERE, "clips")
+
+
+def clip_for(photo_path):
+    folder, name = photo_path.split("/")[-2], os.path.splitext(photo_path.split("/")[-1])[0]
+    c = os.path.join(CLIPS, folder, name + ".mp4")
+    return c if os.path.exists(c) else None
+
+
+class VideoScene(Scene):
+    """An animated photo: every frame of the clip, cover-cropped once, with a gentle zoom on top."""
+    PAD = 1.08
+
+    def __init__(self, clip, move, seconds):
+        sw, sh = int(W * self.PAD) // 2 * 2, int(H * self.PAD) // 2 * 2
+        cmd = ["ffmpeg", "-loglevel", "error", "-i", clip, "-vf",
+               f"fps={FPS},scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh}",
+               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+        raw = subprocess.run(cmd, stdout=subprocess.PIPE, check=True).stdout
+        n = len(raw) // (sw * sh * 3)
+        self.frames = [Image.frombuffer("RGB", (sw, sh), raw[i * sw * sh * 3:(i + 1) * sw * sh * 3]) for i in range(n)]
+        self.src = self.frames[0]
+        self.seconds = seconds
+        z0, z1, dx, dy = move
+        # The clip already moves, so the camera move on top is half as strong.
+        self.move = (1 + (z0 - 1) / 2, 1 + (z1 - 1) / 2, dx / 2, dy / 2)
+        self.shade = _shade()
+
+    def at(self, p, punch=0.0):
+        n = len(self.frames)
+        k = int(p * self.seconds * FPS)
+        # Ping-pong if the scene is longer than the clip, so it never jumps.
+        cyc = max(1, 2 * n - 2)
+        k = k % cyc
+        self.src = self.frames[k if k < n else cyc - k]
+        return Scene.at(self, p, punch)
+
+
+class DepthScene(Scene):
+    """A still photo turned into a 3D camera move (see depth.py): the woman and the foreground
+    move against the background, with light flecks drifting through. Used for every photo that
+    has no animated clip, so all reels come alive with no outside service."""
+
+    def __init__(self, path, move, seconds, seed):
+        from depth import Parallax, Atmosphere
+        img = Image.open(os.path.join(ROOT, path)).convert("RGB")
+        src = cover(img, int(W * self.PAD), int(H * self.PAD))
+        self.par = Parallax(np.asarray(src), W, H, move, strength=0.75)
+        self.air = Atmosphere(W, H, seed)
+        self.seconds = seconds
+        self.shade = _shade()
+
+    def at(self, p, punch=0.0):
+        rgb = self.par.frame(p, punch)
+        # The drifting light flecks made every reel about 25% bigger for almost no visible
+        # gain, so they are off unless REELS_AIR=1 (Pratik, 14 Dec 2026: keep the files small).
+        if os.environ.get("REELS_AIR") == "1":
+            rgb = self.air.apply(rgb, p * self.seconds)
+        frame = Image.fromarray(rgb).convert("RGBA")
+        frame.alpha_composite(self.shade)
+        return frame
+
+
+def _depth_ok():
+    try:
+        import onnxruntime  # noqa: F401
+        return os.environ.get("REELS_FLAT") != "1"
+    except ImportError:
+        return False
+
+
+def make_scene(photo, move, seconds, seed=0):
+    c = clip_for(photo)
+    if c:
+        return VideoScene(c, move, seconds)
+    if _depth_ok():
+        return DepthScene(photo, move, seconds, seed)
+    return Scene(photo, move)
 
 
 # --- Words -------------------------------------------------------------------------------
@@ -277,7 +375,8 @@ def draw_progress(f, t):
 
 def frame_maker(item):
     photos = item.get("photos") or [item["photo"]] * 3
-    scenes = [Scene(p, MOVES[i]) for i, p in enumerate(photos)]
+    seed = sum(map(ord, item["key"] + item["lang"]))
+    scenes = [make_scene(p, MOVES[i], SCENES[i + 1] - SCENES[i], seed + i) for i, p in enumerate(photos)]
     lines = [Line(text, i) for i, text in enumerate(item["lines"])]
     n = len(scenes)
 
@@ -319,7 +418,7 @@ def render(item, force=False):
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
         "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", mp4,
+        "-c:a", "aac", "-b:a", "32k", "-ac", "1", "-movflags", "+faststart", mp4,
     ]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k in range(FPS * SECONDS):

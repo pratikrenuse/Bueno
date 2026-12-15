@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -13,13 +13,13 @@
     "Claude outputs/Maria NE Lopez/model_17.jpg"
    ],
    "lines": [
-    "Okay, this one honestly surprised me.",
-    "Spaniards are buying fewer homes, but foreigners are buying more than ever.",
-    "We bought 16% of every home sold last quarter."
+    "Check your mortgage review date this week.",
+    "The Euribor averaged 3.314% in November, the highest since July 2024.",
+    "A review now can add about 100 euros a month."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -31,13 +31,13 @@
     "Claude outputs/Maria NE Lopez/model_15.jpg"
    ],
    "lines": [
-    "Ok, denne overrasket meg ærlig talt.",
-    "Spanjolene kjøper færre boliger, men utlendinger kjøper mer enn noen gang.",
-    "Vi kjøpte 16 % av alle boliger som ble solgt sist kvartal."
+    "Sjekk når boliglånet ditt skal justeres, denne uken.",
+    "Euribor lå i snitt på 3,314 % i november, det høyeste siden juli 2024.",
+    "En justering nå kan gi rundt 100 euro mer i måneden."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -49,13 +49,13 @@
     "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png"
    ],
    "lines": [
-    "Okej, den här överraskade mig faktiskt.",
-    "Spanjorerna köper färre bostäder, men utlänningar köper mer än någonsin.",
-    "Vi köpte 16 % av alla bostäder som såldes förra kvartalet."
+    "Kolla när ditt bolån ska räntejusteras, redan i veckan.",
+    "Euribor låg i snitt på 3,314 % i november, det högsta sedan juli 2024.",
+    "En justering nu kan ge runt 100 euro mer i månaden."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -67,13 +67,13 @@
     "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png"
    ],
    "lines": [
-    "Okay, den her overraskede mig ærligt talt.",
-    "Spanierne køber færre boliger, men udlændinge køber mere end nogensinde.",
-    "Vi købte 16 % af alle boliger, der blev solgt sidste kvartal."
+    "Tjek, hvornår dit boliglån skal reguleres, allerede i denne uge.",
+    "Euribor lå i gennemsnit på 3,314 % i november, det højeste siden juli 2024.",
+    "En regulering nu kan give omkring 100 euro mere om måneden."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -85,13 +85,13 @@
     "Claude outputs/Maria FG Lopez/Sunlit Mediterranean Shore Portrait-4.png"
    ],
    "lines": [
-    "Okay, das hat mich ehrlich überrascht.",
-    "Die Spanier kaufen weniger Wohnungen, aber Ausländer kaufen mehr denn je.",
-    "Wir haben letztes Quartal 16 % aller Wohnungen gekauft."
+    "Prüf noch diese Woche, wann dein Kredit angepasst wird.",
+    "Der Euribor lag im November im Schnitt bei 3,314 %, so hoch wie seit Juli 2024 nicht.",
+    "Eine Anpassung jetzt kann etwa 100 Euro mehr im Monat bedeuten."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -103,13 +103,13 @@
     "Claude outputs/Maria FG Lopez/Golden-Hour Terrace by the Coast-4.png"
    ],
    "lines": [
-    "Bon, celle-là m'a vraiment surprise.",
-    "Les Espagnols achètent moins de logements, mais les étrangers en achètent plus que jamais.",
-    "Nous avons acheté 16 % des logements vendus le trimestre dernier."
+    "Vérifiez cette semaine la date de révision de votre prêt.",
+    "L'Euribor a atteint 3,314 % en moyenne en novembre, un record depuis juillet 2024.",
+    "Une révision maintenant peut ajouter environ 100 euros par mois."
    ]
   },
   {
-   "key": "foreign-buyers-record",
+   "key": "euribor-highest-since-2024",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -121,13 +121,13 @@
     "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png"
    ],
    "lines": [
-    "Oké, deze verraste me echt.",
-    "Spanjaarden kopen minder woningen, maar buitenlanders kopen er meer dan ooit.",
-    "Wij kochten vorig kwartaal 16% van alle verkochte woningen."
+    "Check deze week wanneer de rente van je hypotheek wordt herzien.",
+    "De Euribor was in november gemiddeld 3,314 %, het hoogste sinds juli 2024.",
+    "Een herziening nu kan zo’n 100 euro per maand meer kosten."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -139,13 +139,13 @@
     "Claude outputs/Maria NE Lopez/model_02.jpg"
    ],
    "lines": [
-    "Everyone keeps asking me if prices are about to drop.",
-    "Sales just had their biggest fall in over two years.",
-    "Prices hit a record anyway."
+    "Do you let your Spanish home to holidaymakers?",
+    "Since 1 December, stays of up to 30 nights carry 10% VAT.",
+    "You now have to register, invoice and file every quarter."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -157,13 +157,13 @@
     "Claude outputs/Maria NE Lopez/model_18.jpg"
    ],
    "lines": [
-    "Alle spør meg om prisene snart skal falle.",
-    "Salget har nettopp hatt sitt største fall på over to år.",
-    "Prisene satte rekord likevel."
+    "Leier du ut boligen din i Spania til feriegjester?",
+    "Fra 1. desember har opphold på opptil 30 netter 10 % moms.",
+    "Nå må du registrere deg, fakturere og levere oppgave hvert kvartal."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -175,13 +175,13 @@
     "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png"
    ],
    "lines": [
-    "Alla frågar mig om priserna snart ska sjunka.",
-    "Försäljningen har just haft sitt största ras på över två år.",
-    "Priserna slog rekord ändå."
+    "Hyr du ut din bostad i Spanien till semesterfirare?",
+    "Sedan den 1 december har vistelser på upp till 30 nätter 10 % moms.",
+    "Nu måste du registrera dig, fakturera och deklarera varje kvartal."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -193,13 +193,13 @@
     "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png"
    ],
    "lines": [
-    "Alle spørger mig, om priserne snart falder.",
-    "Salget har lige haft sit største fald i over to år.",
-    "Priserne satte rekord alligevel."
+    "Lejer du din bolig i Spanien ud til feriegæster?",
+    "Siden den 1. december har ophold på op til 30 nætter 10 % moms.",
+    "Nu skal du registreres, fakturere og indberette hvert kvartal."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -211,13 +211,13 @@
     "Claude outputs/Maria FG Lopez/Sunlit Smile in the City Plaza-1.png"
    ],
    "lines": [
-    "Alle fragen mich, ob die Preise bald fallen.",
-    "Die Verkäufe hatten gerade den größten Einbruch seit über zwei Jahren.",
-    "Die Preise haben trotzdem einen Rekord erreicht."
+    "Vermietest du dein Zuhause in Spanien an Urlauber?",
+    "Seit dem 1. Dezember fallen auf Aufenthalte bis 30 Nächte 10 % Mehrwertsteuer an.",
+    "Jetzt musst du dich registrieren, Rechnungen stellen und jedes Quartal erklären."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -229,13 +229,13 @@
     "Claude outputs/Maria FG Lopez/Rooftop Dining at Dusk-3.png"
    ],
    "lines": [
-    "Tout le monde me demande si les prix vont baisser.",
-    "Les ventes viennent de connaître leur plus forte chute depuis plus de deux ans.",
-    "Les prix ont quand même battu un record."
+    "Vous louez votre logement en Espagne à des vacanciers ?",
+    "Depuis le 1er décembre, les séjours de 30 nuits maximum sont soumis à 10 % de TVA.",
+    "Il faut désormais vous immatriculer, facturer et déclarer chaque trimestre."
    ]
   },
   {
-   "key": "prices-record-sales-falling",
+   "key": "holiday-let-vat-10",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -247,13 +247,13 @@
     "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png"
    ],
    "lines": [
-    "Iedereen vraagt me of de prijzen gaan dalen.",
-    "De verkopen hadden net hun grootste daling in ruim twee jaar.",
-    "De prijzen braken toch een record."
+    "Verhuur je je woning in Spanje aan vakantiegangers?",
+    "Sinds 1 december geldt voor verblijven tot 30 nachten 10 % btw.",
+    "Je moet je nu registreren, factureren en elk kwartaal aangifte doen."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -265,13 +265,13 @@
     "Claude outputs/Maria NE Lopez/model_07.jpg"
    ],
    "lines": [
-    "26,531 rental homes disappeared in one month.",
-    "And that is from just one website.",
-    "If you rent out your home in Spain, read this."
+    "Buying in Spain? Do not pay the first price.",
+    "One in nine homes for sale cut its asking price this summer.",
+    "The average cut was 27,720 euros."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -283,13 +283,13 @@
     "Claude outputs/Maria NE Lopez/model_20.jpg"
    ],
    "lines": [
-    "26 531 utleieboliger forsvant på én måned.",
-    "Og det er bare fra ett nettsted.",
-    "Leier du ut boligen din i Spania, les dette."
+    "Skal du kjøpe i Spania? Ikke betal første pris.",
+    "Hver niende bolig til salgs satte ned prisantydningen i sommer.",
+    "Prisen ble i snitt satt ned med 27 720 euro."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -301,13 +301,13 @@
     "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png"
    ],
    "lines": [
-    "26 531 hyresbostäder försvann på en månad.",
-    "Och det är bara från en enda sajt.",
-    "Hyr du ut din bostad i Spanien, läs det här."
+    "Ska du köpa i Spanien? Betala inte det första priset.",
+    "Var nionde bostad till salu sänkte utgångspriset i somras.",
+    "Priset sänktes i snitt med 27 720 euro."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -319,13 +319,13 @@
     "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png"
    ],
    "lines": [
-    "26.531 lejeboliger forsvandt på én måned.",
-    "Og det er kun fra én hjemmeside.",
-    "Lejer du din bolig ud i Spanien, så læs det her."
+    "Skal du købe i Spanien? Betal ikke den første pris.",
+    "Hver niende bolig til salg satte udbudsprisen ned i sommer.",
+    "Prisen blev i gennemsnit sat ned med 27.720 euro."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -337,13 +337,13 @@
     "Claude outputs/Maria FG Lopez/Sunny Mediterranean Street Stroll-2.png"
    ],
    "lines": [
-    "26.531 Mietwohnungen sind in einem Monat verschwunden.",
-    "Und das nur auf einer einzigen Website.",
-    "Wenn du deine Wohnung in Spanien vermietest, lies das."
+    "Du kaufst in Spanien? Zahl nicht den ersten Preis.",
+    "Jede neunte Immobilie im Angebot hat diesen Sommer den Preis gesenkt.",
+    "Im Schnitt wurde der Preis um 27.720 Euro gesenkt."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -355,13 +355,13 @@
     "Claude outputs/Maria FG Lopez/Smiling Blonde in a Sunlit Garden-1.png"
    ],
    "lines": [
-    "26 531 locations ont disparu en un mois.",
-    "Et ce n'est que sur un seul site.",
-    "Si vous louez votre logement en Espagne, lisez ceci."
+    "Vous achetez en Espagne ? Ne payez pas le premier prix.",
+    "Un logement sur neuf en vente a baissé son prix cet été.",
+    "La baisse moyenne a été de 27 720 euros."
    ]
   },
   {
-   "key": "rentals-vanished",
+   "key": "one-in-nine-price-cuts",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -373,13 +373,13 @@
     "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png"
    ],
    "lines": [
-    "26.531 huurwoningen verdwenen in één maand.",
-    "En dat is maar van één website.",
-    "Verhuur je je woning in Spanje, lees dit dan."
+    "Ga je kopen in Spanje? Betaal niet de eerste prijs.",
+    "Een op de negen woningen te koop verlaagde deze zomer de vraagprijs.",
+    "De prijs ging gemiddeld 27.720 euro omlaag."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -391,13 +391,13 @@
     "Claude outputs/Maria NE Lopez/model_08.jpg"
    ],
    "lines": [
-    "An agency asked a couple for 9,000 euros in fees.",
-    "The sale never even happened.",
-    "A court said they do not have to pay a cent."
+    "Selling or inheriting a home in Spain soon?",
+    "The town hall tax on the gain went up on 1 December.",
+    "For some owners, the maximum rose by up to 83%."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -409,13 +409,13 @@
     "Claude outputs/Maria NE Lopez/model_22.jpg"
    ],
    "lines": [
-    "Et byrå krevde 9 000 euro i honorar fra et par.",
-    "Salget ble aldri noe av.",
-    "En domstol sa at de ikke trenger å betale en krone."
+    "Skal du selge eller arve en bolig i Spania snart?",
+    "Kommunens skatt på gevinsten ble høyere 1. desember.",
+    "For noen eiere steg maksimum med opptil 83 %."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -427,13 +427,13 @@
     "Claude outputs/Maria SD Lopez/Blonde Muse in a Blue Jazz Lounge-21.png"
    ],
    "lines": [
-    "En mäklarbyrå krävde ett par på 9 000 euro i arvode.",
-    "Affären blev aldrig av.",
-    "En domstol sa att de inte behöver betala ett öre."
+    "Ska du sälja eller ärva en bostad i Spanien snart?",
+    "Kommunens skatt på vinsten höjdes den 1 december.",
+    "För vissa ägare steg maxnivån med upp till 83 %."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -445,13 +445,13 @@
     "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png"
    ],
    "lines": [
-    "Et mæglerfirma krævede 9.000 euro i salær af et par.",
-    "Handlen blev aldrig til noget.",
-    "En domstol sagde, at de ikke skal betale en krone."
+    "Skal du sælge eller arve en bolig i Spanien snart?",
+    "Kommunens skat på gevinsten steg den 1. december.",
+    "For nogle ejere steg maksimum med op til 83 %."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -463,13 +463,13 @@
     "Claude outputs/Maria FG Lopez/Warm Candlelit Restaurant Portrait-5.png"
    ],
    "lines": [
-    "Ein Makler wollte von einem Paar 9.000 Euro Provision.",
-    "Der Verkauf ist nie zustande gekommen.",
-    "Ein Gericht sagt, sie müssen keinen Cent zahlen."
+    "Verkaufst oder erbst du bald eine Immobilie in Spanien?",
+    "Die Steuer der Gemeinde auf den Wertzuwachs ist am 1. Dezember gestiegen.",
+    "Für manche Eigentümer stieg der Höchstwert um bis zu 83 %."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -481,13 +481,13 @@
     "Claude outputs/Maria FG Lopez/Smiling Blonde on a Sunlit Street-2.png"
    ],
    "lines": [
-    "Une agence a réclamé 9 000 euros de frais à un couple.",
-    "La vente n'a même jamais eu lieu.",
-    "Un tribunal a dit qu'ils ne doivent pas un centime."
+    "Vous allez bientôt vendre ou hériter un bien en Espagne ?",
+    "La taxe de la mairie sur la plus-value a augmenté le 1er décembre.",
+    "Pour certains propriétaires, le maximum a grimpé jusqu'à 83 %."
    ]
   },
   {
-   "key": "agency-fee-court",
+   "key": "plusvalia-coefficients-up",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -499,13 +499,13 @@
     "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png"
    ],
    "lines": [
-    "Een makelaar vroeg een stel 9.000 euro aan courtage.",
-    "De verkoop is nooit doorgegaan.",
-    "Een rechter zegt dat ze geen cent hoeven te betalen."
+    "Ga je binnenkort een woning in Spanje verkopen of erven?",
+    "De gemeentelijke belasting op de waardestijging is op 1 december verhoogd.",
+    "Voor sommige eigenaren steeg het maximum met wel 83 %."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -517,13 +517,13 @@
     "Claude outputs/Maria NE Lopez/model_09.jpg"
    ],
    "lines": [
-    "Spain votes on 29 November.",
-    "If you rent out a home here, this one matters.",
-    "The two main parties want very different rules."
+    "Planning to close in your terrace?",
+    "A court just ordered an owner to take his enclosures down.",
+    "Having the terrace to yourself does not mean you decide alone."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -535,13 +535,13 @@
     "Claude outputs/Maria NE Lopez/model_23.jpg"
    ],
    "lines": [
-    "Spania går til valg 29. november.",
-    "Leier du ut en bolig her, betyr dette valget mye.",
-    "De to store partiene vil ha helt forskjellige regler."
+    "Har du planer om å bygge inn terrassen?",
+    "En domstol har nettopp pålagt en eier å rive innbyggingene sine.",
+    "At du har terrassen for deg selv, betyr ikke at du bestemmer alene."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -553,13 +553,13 @@
     "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png"
    ],
    "lines": [
-    "Spanien går till val den 29 november.",
-    "Hyr du ut en bostad här spelar det här valet roll.",
-    "De två stora partierna vill ha helt olika regler."
+    "Tänker du glasa in din terrass?",
+    "En domstol har just beordrat en ägare att riva sina inglasningar.",
+    "Att du har terrassen för dig själv betyder inte att du bestämmer ensam."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -571,13 +571,13 @@
     "Claude outputs/Maria SD Lopez/Golden-Hour Vineyard Harvest Portrait-20.png"
    ],
    "lines": [
-    "Spanien går til valg den 29. november.",
-    "Lejer du en bolig ud her, betyder det her valg noget.",
-    "De to store partier vil have vidt forskellige regler."
+    "Har du planer om at lukke din terrasse inde?",
+    "En domstol har netop pålagt en ejer at rive sine inddækninger ned.",
+    "At du har terrassen for dig selv, betyder ikke, at du bestemmer alene."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -589,13 +589,13 @@
     "Claude outputs/Maria FG Lopez/Autumn City Stroll with Coffee-1.png"
    ],
    "lines": [
-    "Spanien wählt am 29. November.",
-    "Wenn du hier vermietest, ist diese Wahl wichtig.",
-    "Die zwei großen Parteien wollen ganz andere Regeln."
+    "Willst du deine Terrasse verglasen?",
+    "Ein Gericht hat einen Eigentümer gerade verpflichtet, seine Verglasungen abzubauen.",
+    "Die Terrasse für sich allein zu haben, heißt nicht, allein zu entscheiden."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -607,13 +607,13 @@
     "Claude outputs/Maria FG Lopez/Smiling Shopper at the Farmers’ Market-6.png"
    ],
    "lines": [
-    "L'Espagne vote le 29 novembre.",
-    "Si vous louez un logement ici, ce vote compte.",
-    "Les deux grands partis veulent des règles très différentes."
+    "Vous pensez fermer votre terrasse ?",
+    "Un tribunal vient d'obliger un propriétaire à démonter ses fermetures.",
+    "Avoir la terrasse pour vous seul ne veut pas dire décider seul."
    ]
   },
   {
-   "key": "election-housing-promises",
+   "key": "terrace-enclosure-court",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -625,13 +625,13 @@
     "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png"
    ],
    "lines": [
-    "Spanje stemt op 29 november.",
-    "Verhuur je hier een woning, dan doet deze verkiezing ertoe.",
-    "De twee grote partijen willen heel andere regels."
+    "Ben je van plan je terras dicht te maken?",
+    "Een rechter heeft een eigenaar net bevolen zijn afsluitingen weg te halen.",
+    "Het terras voor jezelf hebben betekent niet dat je alleen beslist."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -643,13 +643,13 @@
     "Claude outputs/Maria NE Lopez/model_10.jpg"
    ],
    "lines": [
-    "Keeping your tenant's deposit for a fresh coat of paint?",
-    "A court in Barcelona just said no.",
-    "Here is what you can and cannot charge."
+    "Christmas, family, and a house nobody has divided yet.",
+    "One heir lives in the inherited home, and the others want rent.",
+    "Spain's Supreme Court said that is not automatic."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -661,13 +661,13 @@
     "Claude outputs/Maria NE Lopez/model_26.jpg"
    ],
    "lines": [
-    "Skal du beholde depositumet for å male på nytt?",
-    "En domstol i Barcelona sa nettopp nei.",
-    "Her er hva du kan og ikke kan kreve."
+    "Jul, familie og et hus ingen har delt ennå.",
+    "Én arving bor i det arvede huset, og de andre vil ha husleie.",
+    "Spanias høyesterett sa at det ikke skjer automatisk."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -679,13 +679,13 @@
     "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png"
    ],
    "lines": [
-    "Tänker du behålla depositionen för en ny målning?",
-    "En domstol i Barcelona sa just nej.",
-    "Här är vad du får och inte får ta betalt för."
+    "Jul, familj och ett hus som ingen har delat än.",
+    "En arvinge bor i det ärvda huset, och de andra vill ha hyra.",
+    "Spaniens högsta domstol sa att det inte är automatiskt."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -697,13 +697,13 @@
     "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png"
    ],
    "lines": [
-    "Vil du beholde depositummet til en ny gang maling?",
-    "En domstol i Barcelona har lige sagt nej.",
-    "Her er, hvad du må og ikke må kræve."
+    "Jul, familie og et hus, ingen har delt endnu.",
+    "En arving bor i det arvede hus, og de andre vil have husleje.",
+    "Spaniens højesteret sagde, at det ikke sker automatisk."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -715,13 +715,13 @@
     "Claude outputs/Maria FG Lopez/European Cobblestone Café Stroll-1.png"
    ],
    "lines": [
-    "Willst du die Kaution für einen neuen Anstrich behalten?",
-    "Ein Gericht in Barcelona hat gerade Nein gesagt.",
-    "Das darfst du verlangen und das nicht."
+    "Weihnachten, Familie und ein Haus, das noch niemand aufgeteilt hat.",
+    "Ein Erbe wohnt im geerbten Haus, und die anderen wollen Miete.",
+    "Spaniens Oberster Gerichtshof sagt, das ist nicht automatisch so."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -733,13 +733,13 @@
     "Claude outputs/Maria FG Lopez/Smiling Stroll Through a Sunlit European Lane-3.png"
    ],
    "lines": [
-    "Vous comptez garder la caution pour repeindre ?",
-    "Un tribunal de Barcelone vient de dire non.",
-    "Voici ce que vous pouvez facturer, et ce que vous ne pouvez pas."
+    "Noël, la famille, et une maison que personne n'a encore partagée.",
+    "Un héritier vit dans la maison héritée, et les autres veulent un loyer.",
+    "La Cour suprême espagnole a dit que ce n'est pas automatique."
    ]
   },
   {
-   "key": "deposit-repaint-court",
+   "key": "inherited-home-family",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -751,13 +751,13 @@
     "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png"
    ],
    "lines": [
-    "Wil je de borg houden voor een nieuw likje verf?",
-    "Een rechter in Barcelona zei net nee.",
-    "Dit mag je wel en niet in rekening brengen."
+    "Kerst, familie en een huis dat nog niemand heeft verdeeld.",
+    "Eén erfgenaam woont in het geërfde huis, en de anderen willen huur.",
+    "Het Spaanse hooggerechtshof zei dat dit niet automatisch zo is."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "en",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -769,13 +769,13 @@
     "Claude outputs/Maria NE Lopez/model_12.jpg"
    ],
    "lines": [
-    "A community fined late payers 50 cents a day.",
-    "Spain's Supreme Court shut it down.",
-    "Your community cannot just make up penalties."
+    "Do you own a second home in Spain?",
+    "Surcharges on empty, tourist and second homes are getting tougher.",
+    "More than a quarter of Spanish homes are nobody's main home."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "no",
    "persona": "NE",
    "folder": "Maria NE Lopez",
@@ -787,13 +787,13 @@
     "Claude outputs/Maria NE Lopez/model_33.jpg"
    ],
    "lines": [
-    "Et sameie bøtela sene betalere med 50 cent om dagen.",
-    "Spanias høyesterett satte en stopper for det.",
-    "Sameiet ditt kan ikke bare finne på straffer."
+    "Eier du en fritidsbolig i Spania?",
+    "Tilleggene for tomme boliger, ferieboliger og fritidsboliger blir strengere.",
+    "Over en fjerdedel av spanske boliger er ingens faste bolig."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "sv",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -805,13 +805,13 @@
     "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png"
    ],
    "lines": [
-    "En förening tog 50 cent om dagen av dem som betalade sent.",
-    "Spaniens högsta domstol satte stopp för det.",
-    "Din förening kan inte bara hitta på straffavgifter."
+    "Äger du ett fritidshus i Spanien?",
+    "Tilläggen för tomma bostäder, semesterbostäder och fritidshus skärps.",
+    "Mer än en fjärdedel av Spaniens bostäder är ingens permanenta boende."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "da",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -823,13 +823,13 @@
     "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png"
    ],
    "lines": [
-    "En ejerforening tog 50 cent om dagen af dem, der betalte for sent.",
-    "Spaniens højesteret satte en stopper for det.",
-    "Din ejerforening kan ikke bare finde på straffe."
+    "Ejer du et fritidshus i Spanien?",
+    "Tillæggene for tomme boliger, ferieboliger og fritidshuse bliver strammet.",
+    "Over en fjerdedel af de spanske boliger er ingens faste bopæl."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "de",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -841,13 +841,13 @@
     "Claude outputs/Maria FG Lopez/Golden Hour Cityscape Portrait-3.png"
    ],
    "lines": [
-    "Eine Gemeinschaft verlangte 50 Cent pro Tag von Säumigen.",
-    "Spaniens Oberster Gerichtshof hat das gekippt.",
-    "Deine Gemeinschaft kann sich keine Strafen ausdenken."
+    "Hast du eine Zweitwohnung in Spanien?",
+    "Die Zuschläge für leere Wohnungen, Ferienwohnungen und Zweitwohnungen werden verschärft.",
+    "Mehr als ein Viertel der spanischen Wohnungen ist niemandes Hauptwohnsitz."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "fr",
    "persona": "FG",
    "folder": "Maria FG Lopez",
@@ -859,13 +859,13 @@
     "Claude outputs/Maria FG Lopez/Smiling at Sunset on the Rooftop-5.png"
    ],
    "lines": [
-    "Une copropriété facturait 50 centimes par jour de retard.",
-    "La Cour suprême espagnole y a mis fin.",
-    "Votre copropriété ne peut pas inventer des pénalités."
+    "Vous avez une résidence secondaire en Espagne ?",
+    "Les surtaxes sur les logements vides, touristiques et secondaires se durcissent.",
+    "Plus d'un quart des logements espagnols ne sont la résidence principale de personne."
    ]
   },
   {
-   "key": "community-late-fee-supreme-court",
+   "key": "second-home-surcharges",
    "lang": "nl",
    "persona": "SD",
    "folder": "Maria SD Lopez",
@@ -877,9 +877,1017 @@
     "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png"
    ],
    "lines": [
-    "Een vereniging rekende 50 cent per dag voor te laat betalen.",
-    "Het Spaanse hooggerechtshof heeft er een eind aan gemaakt.",
-    "Je vereniging kan niet zomaar boetes verzinnen."
+    "Heb je een tweede woning in Spanje?",
+    "De toeslagen op lege woningen, vakantiewoningen en tweede woningen worden strenger.",
+    "Meer dan een kwart van de Spaanse woningen is niemands hoofdverblijf."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_18.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_18.jpg",
+    "Claude outputs/Maria NE Lopez/model_17.jpg",
+    "Claude outputs/Maria NE Lopez/model_15.jpg"
+   ],
+   "lines": [
+    "Check these things before the year ends.",
+    "Some Spanish housing tax breaks depend on what you did this year.",
+    "And the name on your title decides who declares the rent."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_17.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_17.jpg",
+    "Claude outputs/Maria NE Lopez/model_15.jpg",
+    "Claude outputs/Maria NE Lopez/model_04.jpg"
+   ],
+   "lines": [
+    "Sjekk disse tingene før året er omme.",
+    "Noen spanske skattefradrag for bolig avhenger av hva du gjorde i år.",
+    "Og navnet på skjøtet avgjør hvem som oppgir leieinntekten."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png",
+    "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+    "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png"
+   ],
+   "lines": [
+    "Kolla de här sakerna innan året är slut.",
+    "Vissa spanska skatteavdrag för bostäder beror på vad du gjorde i år.",
+    "Och namnet på lagfarten avgör vem som deklarerar hyran."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png",
+    "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+    "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png"
+   ],
+   "lines": [
+    "Tjek de her ting, før året er omme.",
+    "Nogle spanske skattefradrag for boliger afhænger af, hvad du gjorde i år.",
+    "Og navnet på skødet afgør, hvem der opgiver lejeindtægten."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling Blonde in a Sunlit Garden-1.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling Blonde in a Sunlit Garden-1.png",
+    "Claude outputs/Maria FG Lopez/Sunlit Mediterranean Shore Portrait-4.png",
+    "Claude outputs/Maria FG Lopez/Golden-Hour Bookshop Café Moment-3.png"
+   ],
+   "lines": [
+    "Prüf diese Dinge, bevor das Jahr zu Ende geht.",
+    "Manche spanischen Steuervorteile für Wohnungen hängen davon ab, was du dieses Jahr gemacht hast.",
+    "Und der Name im Grundbuch entscheidet, wer die Miete erklärt."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Sunny Mediterranean Street Stroll-2.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Sunny Mediterranean Street Stroll-2.png",
+    "Claude outputs/Maria FG Lopez/Golden-Hour Terrace by the Coast-4.png",
+    "Claude outputs/Maria FG Lopez/Smiling in a Sunlit Garden-2.png"
+   ],
+   "lines": [
+    "Vérifiez ces points avant la fin de l'année.",
+    "Certains avantages fiscaux espagnols sur le logement dépendent de ce que vous avez fait cette année.",
+    "Et le nom sur votre titre décide de qui déclare les loyers."
+   ]
+  },
+  {
+   "key": "year-end-tax-checks",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png",
+    "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+    "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png"
+   ],
+   "lines": [
+    "Controleer deze dingen voordat het jaar voorbij is.",
+    "Sommige Spaanse belastingvoordelen voor woningen hangen af van wat je dit jaar deed.",
+    "En de naam op je eigendomsakte bepaalt wie de huur aangeeft."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_20.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_20.jpg",
+    "Claude outputs/Maria NE Lopez/model_02.jpg",
+    "Claude outputs/Maria NE Lopez/model_18.jpg"
+   ],
+   "lines": [
+    "Spain's housing market is changing, and the numbers show it.",
+    "Home sales fell 22.7% in October.",
+    "Yet prices rose again, for the 50th quarter in a row."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_02.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_02.jpg",
+    "Claude outputs/Maria NE Lopez/model_18.jpg",
+    "Claude outputs/Maria NE Lopez/model_17.jpg"
+   ],
+   "lines": [
+    "Boligmarkedet i Spania endrer seg, og tallene viser det.",
+    "Boligsalget falt med 22,7 % i oktober.",
+    "Likevel steg prisene igjen, for 50. kvartal på rad."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+    "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png",
+    "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png"
+   ],
+   "lines": [
+    "Spaniens bostadsmarknad förändras, och siffrorna visar det.",
+    "Bostadsförsäljningen föll med 22,7 % i oktober.",
+    "Ändå steg priserna igen, för 50:e kvartalet i rad."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png",
+    "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png",
+    "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png"
+   ],
+   "lines": [
+    "Spaniens boligmarked er ved at ændre sig, og tallene viser det.",
+    "Boligsalget faldt med 22,7 % i oktober.",
+    "Alligevel steg priserne igen, for 50. kvartal i træk."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling Blonde on a Sunlit Street-2.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling Blonde on a Sunlit Street-2.png",
+    "Claude outputs/Maria FG Lopez/Sunlit Smile in the City Plaza-1.png",
+    "Claude outputs/Maria FG Lopez/Golden-Hour Harbor Overlook-6.png"
+   ],
+   "lines": [
+    "Spaniens Wohnungsmarkt verändert sich, und die Zahlen zeigen es.",
+    "Die Wohnungsverkäufe sind im Oktober um 22,7 % gefallen.",
+    "Trotzdem sind die Preise wieder gestiegen, im 50. Quartal in Folge."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Warm Candlelit Restaurant Portrait-5.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Warm Candlelit Restaurant Portrait-5.png",
+    "Claude outputs/Maria FG Lopez/Rooftop Dining at Dusk-3.png",
+    "Claude outputs/Maria FG Lopez/Sunlit Beach Portrait with Palms-2.png"
+   ],
+   "lines": [
+    "Le marché immobilier espagnol change, et les chiffres le montrent.",
+    "Les ventes de logements ont chuté de 22,7 % en octobre.",
+    "Pourtant les prix ont encore monté, pour le 50e trimestre de suite."
+   ]
+  },
+  {
+   "key": "market-turning-2027",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+    "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png",
+    "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png"
+   ],
+   "lines": [
+    "De Spaanse woningmarkt verandert, en de cijfers laten het zien.",
+    "De woningverkopen daalden in oktober met 22,7 %.",
+    "Toch stegen de prijzen weer, voor het 50e kwartaal op rij."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_22.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_22.jpg",
+    "Claude outputs/Maria NE Lopez/model_07.jpg",
+    "Claude outputs/Maria NE Lopez/model_20.jpg"
+   ],
+   "lines": [
+    "Letting your Spanish home for a few months at a time?",
+    "A temporary let now has to last at least 31 days.",
+    "And it is now up to you to prove it is really temporary."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_07.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_07.jpg",
+    "Claude outputs/Maria NE Lopez/model_20.jpg",
+    "Claude outputs/Maria NE Lopez/model_02.jpg"
+   ],
+   "lines": [
+    "Leier du ut boligen i Spania noen måneder om gangen?",
+    "En midlertidig utleie må nå vare minst 31 dager.",
+    "Og nå er det du som må bevise at den virkelig er midlertidig."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png",
+    "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png",
+    "Claude outputs/Maria SD Lopez/Golden-Hour Vineyard Harvest Portrait-20.png"
+   ],
+   "lines": [
+    "Hyr du ut din bostad i Spanien några månader i taget?",
+    "En tillfällig uthyrning måste nu vara minst 31 dagar.",
+    "Och nu är det du som måste bevisa att den verkligen är tillfällig."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+    "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png",
+    "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png"
+   ],
+   "lines": [
+    "Lejer du din bolig i Spanien ud nogle måneder ad gangen?",
+    "En midlertidig udlejning skal nu vare mindst 31 dage.",
+    "Og nu er det dig, der skal bevise, at den virkelig er midlertidig."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling Shopper at the Farmers’ Market-6.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling Shopper at the Farmers’ Market-6.png",
+    "Claude outputs/Maria FG Lopez/Sunny Mediterranean Street Stroll-2.png",
+    "Claude outputs/Maria FG Lopez/Golden-Hour Terrace by the Coast-4.png"
+   ],
+   "lines": [
+    "Vermietest du deine Wohnung in Spanien für ein paar Monate?",
+    "Eine befristete Vermietung muss jetzt mindestens 31 Tage dauern.",
+    "Und jetzt musst du beweisen, dass sie wirklich befristet ist."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Autumn City Stroll with Coffee-1.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Autumn City Stroll with Coffee-1.png",
+    "Claude outputs/Maria FG Lopez/Smiling Blonde in a Sunlit Garden-1.png",
+    "Claude outputs/Maria FG Lopez/Sunlit Mediterranean Shore Portrait-4.png"
+   ],
+   "lines": [
+    "Vous louez votre logement en Espagne quelques mois à la fois ?",
+    "Une location temporaire doit maintenant durer au moins 31 jours.",
+    "Et c'est désormais à vous de prouver qu'elle est vraiment temporaire."
+   ]
+  },
+  {
+   "key": "temporary-lets-new-rules",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png",
+    "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png",
+    "Claude outputs/Maria SD Lopez/Blonde Muse in a Blue Jazz Lounge-21.png"
+   ],
+   "lines": [
+    "Verhuur je je woning in Spanje een paar maanden per keer?",
+    "Een tijdelijke verhuur moet nu minstens 31 dagen duren.",
+    "En nu moet jij bewijzen dat die echt tijdelijk is."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_23.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_23.jpg",
+    "Claude outputs/Maria NE Lopez/model_08.jpg",
+    "Claude outputs/Maria NE Lopez/model_22.jpg"
+   ],
+   "lines": [
+    "Thinking of letting your Spanish home long term?",
+    "Each rental listing now gets 43 enquiries before it is gone.",
+    "In 2018 it was just 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_08.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_08.jpg",
+    "Claude outputs/Maria NE Lopez/model_22.jpg",
+    "Claude outputs/Maria NE Lopez/model_07.jpg"
+   ],
+   "lines": [
+    "Tenker du på å leie ut boligen i Spania langsiktig?",
+    "Hver utleieannonse får nå 43 henvendelser før den er borte.",
+    "I 2018 var det bare 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png",
+    "Claude outputs/Maria SD Lopez/Blonde Muse in a Blue Jazz Lounge-21.png",
+    "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png"
+   ],
+   "lines": [
+    "Funderar du på att hyra ut din bostad i Spanien långsiktigt?",
+    "Varje hyresannons får nu 43 förfrågningar innan den är borta.",
+    "År 2018 var det bara 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png",
+    "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png",
+    "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png"
+   ],
+   "lines": [
+    "Overvejer du at leje din bolig i Spanien ud på lang sigt?",
+    "Hver lejeannonce får nu 43 henvendelser, før den er væk.",
+    "I 2018 var det kun 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling Stroll Through a Sunlit European Lane-3.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling Stroll Through a Sunlit European Lane-3.png",
+    "Claude outputs/Maria FG Lopez/Warm Candlelit Restaurant Portrait-5.png",
+    "Claude outputs/Maria FG Lopez/Rooftop Dining at Dusk-3.png"
+   ],
+   "lines": [
+    "Denkst du daran, deine Wohnung in Spanien langfristig zu vermieten?",
+    "Jede Mietanzeige bekommt jetzt 43 Anfragen, bevor sie weg ist.",
+    "Im Jahr 2018 waren es nur 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/European Cobblestone Café Stroll-1.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/European Cobblestone Café Stroll-1.png",
+    "Claude outputs/Maria FG Lopez/Smiling Blonde on a Sunlit Street-2.png",
+    "Claude outputs/Maria FG Lopez/Sunlit Smile in the City Plaza-1.png"
+   ],
+   "lines": [
+    "Vous pensez louer votre logement en Espagne sur le long terme ?",
+    "Chaque annonce de location reçoit maintenant 43 demandes avant de disparaître.",
+    "En 2018, c'était seulement 8."
+   ]
+  },
+  {
+   "key": "rentals-snapped-up",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png",
+    "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png",
+    "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png"
+   ],
+   "lines": [
+    "Denk je erover je woning in Spanje voor lange tijd te verhuren?",
+    "Elke huuradvertentie krijgt nu 43 reacties voordat hij weg is.",
+    "In 2018 waren dat er nog maar 8."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_26.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_26.jpg",
+    "Claude outputs/Maria NE Lopez/model_09.jpg",
+    "Claude outputs/Maria NE Lopez/model_23.jpg"
+   ],
+   "lines": [
+    "Own a home in Catalonia? Two changes to know.",
+    "Rent caps end in 22 towns in March 2027.",
+    "Older buildings now need an asbestos certificate to sell or let."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_09.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_09.jpg",
+    "Claude outputs/Maria NE Lopez/model_23.jpg",
+    "Claude outputs/Maria NE Lopez/model_08.jpg"
+   ],
+   "lines": [
+    "Eier du bolig i Catalonia? To endringer du bør kjenne til.",
+    "Husleietaket forsvinner i 22 kommuner i mars 2027.",
+    "Eldre bygninger trenger nå en asbestattest for å selges eller leies ut."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png",
+    "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png",
+    "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png"
+   ],
+   "lines": [
+    "Äger du en bostad i Katalonien? Två ändringar att känna till.",
+    "Hyrestaken upphör i 22 kommuner i mars 2027.",
+    "Äldre byggnader behöver nu ett asbestintyg för att säljas eller hyras ut."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png",
+    "Claude outputs/Maria SD Lopez/Golden-Hour Vineyard Harvest Portrait-20.png",
+    "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png"
+   ],
+   "lines": [
+    "Ejer du en bolig i Catalonien? To ændringer, du bør kende.",
+    "Huslejeloftet ophører i 22 kommuner i marts 2027.",
+    "Ældre bygninger skal nu have en asbestattest for at blive solgt eller lejet ud."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling at Sunset on the Rooftop-5.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling at Sunset on the Rooftop-5.png",
+    "Claude outputs/Maria FG Lopez/Autumn City Stroll with Coffee-1.png",
+    "Claude outputs/Maria FG Lopez/Smiling Blonde in a Sunlit Garden-1.png"
+   ],
+   "lines": [
+    "Wohnung in Katalonien? Zwei Änderungen, die du kennen solltest.",
+    "Die Mietdeckel enden in 22 Gemeinden im März 2027.",
+    "Ältere Gebäude brauchen jetzt ein Asbestzertifikat für Verkauf oder Vermietung."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Golden Hour Cityscape Portrait-3.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Golden Hour Cityscape Portrait-3.png",
+    "Claude outputs/Maria FG Lopez/Smiling Shopper at the Farmers’ Market-6.png",
+    "Claude outputs/Maria FG Lopez/Sunny Mediterranean Street Stroll-2.png"
+   ],
+   "lines": [
+    "Un logement en Catalogne ? Deux changements à connaître.",
+    "L'encadrement des loyers prend fin dans 22 communes en mars 2027.",
+    "Les immeubles anciens ont maintenant besoin d'un certificat amiante pour vendre ou louer."
+   ]
+  },
+  {
+   "key": "catalonia-two-changes",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png",
+    "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png",
+    "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png"
+   ],
+   "lines": [
+    "Een woning in Catalonië? Twee wijzigingen om te kennen.",
+    "De huurplafonds verdwijnen in 22 gemeenten in maart 2027.",
+    "Oudere gebouwen hebben nu een asbestcertificaat nodig om te verkopen of te verhuren."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_33.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_33.jpg",
+    "Claude outputs/Maria NE Lopez/model_10.jpg",
+    "Claude outputs/Maria NE Lopez/model_26.jpg"
+   ],
+   "lines": [
+    "Spain may get a new government within days.",
+    "Its housing plans could change a lot for owners.",
+    "None of it is law yet, so here is what is proposed."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_10.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_10.jpg",
+    "Claude outputs/Maria NE Lopez/model_26.jpg",
+    "Claude outputs/Maria NE Lopez/model_09.jpg"
+   ],
+   "lines": [
+    "Spania kan få ny regjering i løpet av få dager.",
+    "Boligplanene kan endre mye for eiere.",
+    "Ingenting av det er lov ennå, så her er hva som foreslås."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Serene Café Portrait with Coffee and Croissant-8.png",
+    "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+    "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png"
+   ],
+   "lines": [
+    "Spanien kan få en ny regering inom några dagar.",
+    "Dess bostadsplaner kan ändra mycket för ägare.",
+    "Inget av det är lag än, så här är vad som föreslås."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Blonde Muse in a Blue Jazz Lounge-21.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Blonde Muse in a Blue Jazz Lounge-21.png",
+    "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png",
+    "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png"
+   ],
+   "lines": [
+    "Spanien kan få en ny regering inden for få dage.",
+    "Dens boligplaner kan ændre meget for ejere.",
+    "Intet af det er lov endnu, så her er, hvad der foreslås."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Smiling in a Sunlit Garden-2.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Smiling in a Sunlit Garden-2.png",
+    "Claude outputs/Maria FG Lopez/European Cobblestone Café Stroll-1.png",
+    "Claude outputs/Maria FG Lopez/Smiling Blonde on a Sunlit Street-2.png"
+   ],
+   "lines": [
+    "Spanien bekommt vielleicht in wenigen Tagen eine neue Regierung.",
+    "Ihre Wohnungspläne könnten für Eigentümer viel ändern.",
+    "Nichts davon ist schon Gesetz, deshalb hier, was vorgeschlagen wird."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Golden-Hour Bookshop Café Moment-3.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Golden-Hour Bookshop Café Moment-3.png",
+    "Claude outputs/Maria FG Lopez/Smiling Stroll Through a Sunlit European Lane-3.png",
+    "Claude outputs/Maria FG Lopez/Warm Candlelit Restaurant Portrait-5.png"
+   ],
+   "lines": [
+    "L'Espagne pourrait avoir un nouveau gouvernement d'ici quelques jours.",
+    "Ses projets sur le logement pourraient beaucoup changer pour les propriétaires.",
+    "Rien n'est encore une loi, alors voici ce qui est proposé."
+   ]
+  },
+  {
+   "key": "new-government-housing-plans",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Golden-Hour Vineyard Harvest Portrait-20.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Golden-Hour Vineyard Harvest Portrait-20.png",
+    "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png",
+    "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png"
+   ],
+   "lines": [
+    "Spanje krijgt misschien binnen enkele dagen een nieuwe regering.",
+    "Haar woningplannen kunnen voor eigenaren veel veranderen.",
+    "Niets daarvan is al wet, dus dit is wat er wordt voorgesteld."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_04.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_04.jpg",
+    "Claude outputs/Maria NE Lopez/model_12.jpg",
+    "Claude outputs/Maria NE Lopez/model_33.jpg"
+   ],
+   "lines": [
+    "Landlords in Spain, where is your tenant's deposit?",
+    "In some regions you must lodge it with the authorities.",
+    "You have one month to return it after the keys come back."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_12.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_12.jpg",
+    "Claude outputs/Maria NE Lopez/model_33.jpg",
+    "Claude outputs/Maria NE Lopez/model_10.jpg"
+   ],
+   "lines": [
+    "Utleiere i Spania, hvor er depositumet til leietakeren din?",
+    "I noen regioner må du sette det inn hos myndighetene.",
+    "Du har én måned på å betale det tilbake etter at nøklene er levert."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sunlit Farmers’ Market Portrait-15.png",
+    "Claude outputs/Maria SD Lopez/Elegant Rider in a Lavender Field-22.png",
+    "Claude outputs/Maria SD Lopez/Poised Stroll on a European Street-4.png"
+   ],
+   "lines": [
+    "Hyresvärdar i Spanien, var är din hyresgästs deposition?",
+    "I vissa regioner måste du deponera den hos myndigheterna.",
+    "Du har en månad på dig att betala tillbaka den när nycklarna kommit tillbaka."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Clay Craft in a Sunlit Pottery Studio-14.png",
+    "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+    "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png"
+   ],
+   "lines": [
+    "Udlejere i Spanien, hvor er din lejers depositum?",
+    "I nogle regioner skal du deponere det hos myndighederne.",
+    "Du har en måned til at betale det tilbage, når nøglerne er afleveret."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Sunlit Beach Portrait with Palms-2.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Sunlit Beach Portrait with Palms-2.png",
+    "Claude outputs/Maria FG Lopez/Golden Hour Cityscape Portrait-3.png",
+    "Claude outputs/Maria FG Lopez/Smiling Shopper at the Farmers’ Market-6.png"
+   ],
+   "lines": [
+    "Vermieter in Spanien, wo ist die Kaution deines Mieters?",
+    "In manchen Regionen musst du sie bei der Behörde hinterlegen.",
+    "Du hast einen Monat Zeit, sie nach der Schlüsselrückgabe zurückzuzahlen."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Golden-Hour Harbor Overlook-6.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Golden-Hour Harbor Overlook-6.png",
+    "Claude outputs/Maria FG Lopez/Smiling at Sunset on the Rooftop-5.png",
+    "Claude outputs/Maria FG Lopez/Autumn City Stroll with Coffee-1.png"
+   ],
+   "lines": [
+    "Propriétaires en Espagne, où est le dépôt de garantie de votre locataire ?",
+    "Dans certaines régions, vous devez le déposer auprès de l'administration.",
+    "Vous avez un mois pour le rendre après le retour des clés."
+   ]
+  },
+  {
+   "key": "rental-deposit-regions",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Handmade Bowl in a Sunlit Pottery Studio-8.png",
+    "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+    "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png"
+   ],
+   "lines": [
+    "Verhuurders in Spanje, waar is de borg van je huurder?",
+    "In sommige regio’s moet je die bij de overheid in bewaring geven.",
+    "Je hebt een maand om die terug te betalen nadat de sleutels terug zijn."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "en",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/EN_Spain24x7.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_17.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_17.jpg",
+    "Claude outputs/Maria NE Lopez/model_15.jpg",
+    "Claude outputs/Maria NE Lopez/model_04.jpg"
+   ],
+   "lines": [
+    "Home prices in Spain are up 91% since 2013.",
+    "In some regions they have more than doubled.",
+    "But the big cities are finally cooling."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "no",
+   "persona": "NE",
+   "folder": "Maria NE Lopez",
+   "avatar": "public/ig-setup/NO_p.jpg",
+   "photo": "Claude outputs/Maria NE Lopez/model_15.jpg",
+   "photos": [
+    "Claude outputs/Maria NE Lopez/model_15.jpg",
+    "Claude outputs/Maria NE Lopez/model_04.jpg",
+    "Claude outputs/Maria NE Lopez/model_12.jpg"
+   ],
+   "lines": [
+    "Boligprisene i Spania har steget 91 % siden 2013.",
+    "I noen regioner har de mer enn doblet seg.",
+    "Men de store byene begynner endelig å kjøle seg ned."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "sv",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/SV_ibex.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Sunlit Mediterranean Seaside Stroll-16.png",
+    "Claude outputs/Maria SD Lopez/Emerald Elegance at the Gallery-1.png",
+    "Claude outputs/Maria SD Lopez/Sailboat Deck Portrait by the Sea-5.png"
+   ],
+   "lines": [
+    "Bostadspriserna i Spanien har stigit med 91 % sedan 2013.",
+    "I vissa regioner har de mer än fördubblats.",
+    "Men storstäderna börjar äntligen svalna."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "da",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/DA_hindi.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Contemporary Gallery Portrait with Abstract Art-1.png",
+    "Claude outputs/Maria SD Lopez/Modern Entrance with Blooming Planter-2.png",
+    "Claude outputs/Maria SD Lopez/The Wild Gardener in a Cosy Bookshop-23.png"
+   ],
+   "lines": [
+    "Boligpriserne i Spanien er steget 91 % siden 2013.",
+    "I nogle regioner er de mere end fordoblet.",
+    "Men de store byer er endelig ved at køle af."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "de",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/DE_pr.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Sunlit Mediterranean Shore Portrait-4.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Sunlit Mediterranean Shore Portrait-4.png",
+    "Claude outputs/Maria FG Lopez/Golden-Hour Bookshop Café Moment-3.png",
+    "Claude outputs/Maria FG Lopez/Smiling Stroll Through a Sunlit European Lane-3.png"
+   ],
+   "lines": [
+    "Die Wohnungspreise in Spanien sind seit 2013 um 91 % gestiegen.",
+    "In manchen Regionen haben sie sich mehr als verdoppelt.",
+    "Aber die großen Städte kühlen endlich ab."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "fr",
+   "persona": "FG",
+   "folder": "Maria FG Lopez",
+   "avatar": "public/ig-setup/FR_gmp.jpg",
+   "photo": "Claude outputs/Maria FG Lopez/Golden-Hour Terrace by the Coast-4.png",
+   "photos": [
+    "Claude outputs/Maria FG Lopez/Golden-Hour Terrace by the Coast-4.png",
+    "Claude outputs/Maria FG Lopez/Smiling in a Sunlit Garden-2.png",
+    "Claude outputs/Maria FG Lopez/European Cobblestone Café Stroll-1.png"
+   ],
+   "lines": [
+    "Les prix des logements en Espagne ont augmenté de 91 % depuis 2013.",
+    "Dans certaines régions, ils ont plus que doublé.",
+    "Mais les grandes villes commencent enfin à ralentir."
+   ]
+  },
+  {
+   "key": "prices-since-2013",
+   "lang": "nl",
+   "persona": "SD",
+   "folder": "Maria SD Lopez",
+   "avatar": "public/ig-setup/NL_xyz.jpg",
+   "photo": "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+   "photos": [
+    "Claude outputs/Maria SD Lopez/Modern City Plaza Portrait-1.png",
+    "Claude outputs/Maria SD Lopez/Sunset Rooftop Dining Portrait-13.png",
+    "Claude outputs/Maria SD Lopez/Golden-Hour Hillside Muse-6.png"
+   ],
+   "lines": [
+    "De huizenprijzen in Spanje zijn sinds 2013 met 91 % gestegen.",
+    "In sommige regio’s zijn ze meer dan verdubbeld.",
+    "Maar de grote steden koelen eindelijk af."
    ]
   }
  ]

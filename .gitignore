@@ -8,3 +8,10 @@ studio/photos-brand-rejected/
 
 # macOS finder droppings
 .DS_Store
+
+# Depth model and depth maps for the persona reels (downloaded on first render, 67 MB).
+studio/personas/.cache/
+
+# Customer data exported from the Bueno admin (Meta and Google audience lists).
+# Personal data: never commit or deploy it.
+private-data/

@@ -55,3 +55,29 @@ public/posts/*.png
 # deployment, and a top level process.exit() in one is a live hazard, so it must not be
 # uploaded. check_api.mjs still names it until the file is deleted.
 api/_fit.test.mjs
+
+# The November 2026 persona reels (17 posts x 7 languages, about 125 MB). The December
+# calendar (api/_fb_profiles_december.js) replaced them on 14 Dec 2026 and nothing serves
+# them any more: they are only named in api/_fb_profiles_past.js, which nothing imports.
+# They stay in git for reuse but do not need to reach production.
+public/persona-reels/agency-fee-court
+public/persona-reels/community-fees-certificate
+public/persona-reels/community-late-fee-supreme-court
+public/persona-reels/deposit-repaint-court
+public/persona-reels/election-housing-promises
+public/persona-reels/empty-home-yearly-tax
+public/persona-reels/energy-certificate-adverts
+public/persona-reels/foreign-buyers-record
+public/persona-reels/ibi-owner-on-1-january
+public/persona-reels/nota-simple-before-buying
+public/persona-reels/prices-record-sales-falling
+public/persona-reels/rentals-vanished
+public/persona-reels/second-home-squatters
+public/persona-reels/selling-three-percent
+public/persona-reels/storm-insurance-consorcio
+public/persona-reels/tax-resident-183-days
+public/persona-reels/tourist-let-community-vote
+
+# Customer data exported from the Bueno admin (Meta and Google audience lists).
+# Personal data: never commit or deploy it.
+private-data/
