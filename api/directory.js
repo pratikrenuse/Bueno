@@ -58,6 +58,19 @@ const SEARCH_RADIUS_M = 25000;
 // Cloud, never on its own.
 const DAILY_CELL_BUDGET = Number(process.env.DIRECTORY_DAILY_BUDGET || 30);
 
+// Search engine and AI crawlers open hundreds of town pages a night, and every page asks this
+// endpoint for its listing. On 20 December 2026 they had used the whole day's lookups by
+// 05:30 UTC on small towns, so a real visitor asking for a plumber in Marbella, Alicante or
+// Torrevieja was told to try again tomorrow. Crawlers may therefore use at most two thirds of
+// the daily budget. The last third is kept for people. Costs nothing extra: the ceiling is
+// unchanged, only who may use the end of it.
+const CRAWLER_SHARE = Math.floor(DAILY_CELL_BUDGET * 2 / 3);
+const CRAWLER_UA = /bot[\/;) ]|crawl|spider|slurp|google-inspectiontool|googleother|mediapartners|bingpreview|facebookexternalhit|meta-externalagent|meta-webindexer|gptbot|oai-searchbot|chatgpt-user|claude-web|claudebot|anthropic|perplexity|ccbot|bytespider|amazonbot|applebot|yandex|baiduspider|duckduck|semrush|ahrefs|mj12|dotbot|petalbot|headlesschrome|lighthouse|pagespeed|prerender|python-requests|curl\/|wget\/|node-fetch|axios|go-http-client/i;
+export function isCrawler(req) {
+  const ua = String((req && req.headers && req.headers['user-agent']) || '');
+  return !ua || CRAWLER_UA.test(ua);
+}
+
 // Bayesian prior. A 5.0 from three reviews should not outrank a 4.7 from four hundred,
 // so every business is treated as if it started with PRIOR_COUNT reviews at PRIOR_RATING
 // and has to earn its way away from that.
@@ -424,7 +437,7 @@ export default async function handler(req, res) {
     }
 
     const usedToday = await readBudget(url, key);
-    if (usedToday >= DAILY_CELL_BUDGET) {
+    if (usedToday >= DAILY_CELL_BUDGET || (isCrawler(req) && usedToday >= CRAWLER_SHARE)) {
       return res.status(503).json({
         error: 'temporarily_unavailable',
         message: `${locality.name} is being refreshed. Please try again tomorrow.`,

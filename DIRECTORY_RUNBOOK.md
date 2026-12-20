@@ -363,3 +363,21 @@ build cannot tell you whether a function reached the deployment, and a mock cann
 anything about production at all. "The build passes" and "the site works" are different
 claims and only the second one matters. `smoke.mjs` is the one that makes the second claim,
 and it is the check that was missing.
+
+---
+
+## Crawlers were using the whole daily budget (20 December 2026)
+
+By 05:30 UTC on 20 December 2026 the day's lookups were gone, all on small towns and the
+professional categories, a few minutes apart through the night. That is a crawler walking the
+town pages, each of which asks `/api/directory` for its listing. A person asking for a plumber
+in Marbella, Alicante or Torrevieja later that morning was told to try again tomorrow.
+
+`api/directory.js` now keeps the last third of the daily budget for people. A request whose
+user agent is a known crawler (`isCrawler`, or no user agent at all) may only trigger a paid
+lookup while fewer than two thirds of `DIRECTORY_DAILY_BUDGET` are used (20 of 30). After that
+a crawler gets the same "being refreshed" answer and spends nothing. Cached towns are served to
+everyone exactly as before. The total ceiling and the cost are unchanged.
+
+A crawler that hides behind an ordinary browser user agent is not caught by this. If big towns
+still run out, the remaining answer is the budget table above.

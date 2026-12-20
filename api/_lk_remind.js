@@ -11,6 +11,7 @@
 // warns plainly when the next posting day has nothing ready to go.
 // ?force=1 sends it on demand from the dashboard.
 import { REVIEW_TO, REVIEW_CC, sendMail, esc, SITE } from './_email.js';
+import { syncTranslations, getApiKey, LANGS } from './_translate.js';
 
 const DECK = `${SITE}/internal-linkedin`;
 
@@ -136,6 +137,31 @@ export default async function handler(req, res) {
       }),
     });
 
+    // Translate tomorrow's post today. The team send used to translate at the moment of
+    // sending, and when that was slow the whole send died without a word (17 December 2026).
+    // Doing it here, the morning before, means the send finds the translations waiting and
+    // only has to email them. It is best effort: nothing here can stop or delay the reminder,
+    // which has already gone, and the send still translates anything that is missing.
+    let pretranslated = null;
+    try {
+      const apiKey = getApiKey();
+      if (apiKey) {
+        pretranslated = [];
+        for (const stream of ['owners', 'agents', 'attorneys']) {
+          const langs = [...new Set(members.filter(m => (m.stream || 'owners') === stream).map(m => m.language || 'en'))]
+            .filter(l => l !== 'en' && LANGS[l]);
+          if (!langs.length) continue;
+          const nr = await fetch(
+            `${url}/rest/v1/linkedin_posts?status=eq.approved&sent_at=is.null&batch=eq.100&audience=eq.${stream}&language=eq.en&order=day.asc&limit=1&select=*`,
+            { headers: H });
+          const next = nr.ok ? (await nr.json())[0] : null;
+          if (!next) continue;
+          const r = await syncTranslations({ apiKey, url, headers: { ...H, 'Content-Type': 'application/json' }, post: next, langs });
+          pretranslated.push({ stream, post: next.title, ...r });
+        }
+      }
+    } catch (e) { pretranslated = { error: String((e && e.message) || e).slice(0, 200) }; }
+
     // What the clock said in Barcelona when this fired. The cron is UTC, so this moves by
     // an hour twice a year, and a number in the response beats somebody wondering later.
     const barcelona = new Intl.DateTimeFormat('en-GB', {
@@ -147,7 +173,7 @@ export default async function handler(req, res) {
       to: REVIEW_TO.join(', '), cc: REVIEW_CC.join(', '),
       next_posting_day: nextDay, pending: pending.length,
       approved_unsent: queued.length, sent: sent.length,
-      streams: perStream, ...(mail.ok ? {} : { error: mail.error }),
+      streams: perStream, pretranslated, ...(mail.ok ? {} : { error: mail.error }),
     });
   } catch (e) {
     res.status(500).json({ error: String((e && e.message) || e) });

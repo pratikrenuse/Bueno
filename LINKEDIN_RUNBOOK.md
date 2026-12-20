@@ -124,3 +124,26 @@ update team_members set stream='agents' where name='Felix';
 ```
 
 A stream with no members is skipped by the dispatch.
+
+## Translations and the 60 second limit (20 December 2026)
+
+The team send on Thursday 17 December 2026 did not go out, and nothing reported it. John had
+approved six news posts on 15 December. None had translations yet, so the send had to translate
+five languages first. `syncTranslations` ran them one after another with no time limit, the
+function passed Vercel's 60 seconds, and it was stopped before a single email left.
+
+What changed in `api/_translate.js` and `api/_lk_remind.js`:
+
+- The languages are translated at the same time, not one after another.
+- Each call to Claude is cut off after 20 seconds (`ATTEMPT_MS`) and the next model in
+  `translateModels()` is tried: `TRANSLATE_MODEL` first if it is set, then the models the
+  idealista digest uses every day. Two attempts at most, so translation can never take more than
+  about 40 seconds.
+- The Monday and Wednesday reminder now translates the next post in line after it has sent its
+  email, so the Tuesday and Thursday send finds the translations waiting. The reply lists them
+  under `pretranslated`.
+- A language that still cannot be translated falls back to English with the red note in the
+  email, as before. The send itself always goes.
+
+The cloud watchdog (scheduled task "Bueno watchdog") checks every day that the next two approved
+posts have all their translations, and that the Tuesday and Thursday send went out.

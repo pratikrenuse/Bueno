@@ -29,6 +29,14 @@ export const hashText = (s) => crypto.createHash('sha1').update(String(s)).diges
 export const getApiKey = () =>
   process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY || '';
 
+// Tried in order. TRANSLATE_MODEL (optional, set in Vercel) goes first; the models after it
+// are the ones the idealista digest already uses every day, so a slow or renamed model in
+// the env var can never leave the team without a translation.
+export const ATTEMPT_MS = 20000;
+export const translateModels = () => [...new Set([
+  process.env.TRANSLATE_MODEL, 'claude-sonnet-5-5', 'claude-sonnet-4-5',
+].filter(Boolean))].slice(0, 2);
+
 export async function translatePost({ apiKey, lang, title, text }) {
   const L = LANGS[lang];
   if (!L) throw new Error(`Unsupported language: ${lang}`);
@@ -55,24 +63,34 @@ English title: ${title}
 English post:
 ${text}`;
 
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      // Sonnet 5 by default (good at nuanced translation, roughly 1 cent per post per
-      // language). Set TRANSLATE_MODEL=claude-haiku-4-5-20251001 in Vercel to halve that.
-      model: process.env.TRANSLATE_MODEL || 'claude-sonnet-5',
-      max_tokens: 4000,
-      messages: [{ role: 'user', content: prompt }],
-    }),
-  });
-
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`Claude API ${r.status}: ${JSON.stringify(j).slice(0, 300)}`);
+  // One slow or renamed model must never stop a team send. Each attempt is cut off after
+  // ATTEMPT_MS, and the next model in the list is tried. Before 20 December 2026 there was
+  // no time limit and the five languages ran one after another, so a slow model pushed the
+  // whole send past Vercel's 60 seconds and nothing went out, with no error anywhere.
+  let j = null, lastError = '';
+  for (const model of translateModels()) {
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ model, max_tokens: 4000, messages: [{ role: 'user', content: prompt }] }),
+        signal: AbortSignal.timeout(ATTEMPT_MS),
+      });
+      const body = await r.json().catch(() => ({}));
+      if (r.ok) { j = body; break; }
+      lastError = `Claude API ${r.status} (${model}): ${JSON.stringify(body).slice(0, 300)}`;
+    } catch (e) {
+      const name = e && e.name;
+      lastError = (name === 'TimeoutError' || name === 'AbortError')
+        ? `Claude API gave no answer within ${ATTEMPT_MS / 1000} seconds (${model})`
+        : `Claude API request failed (${model}): ${String((e && e.message) || e)}`;
+    }
+  }
+  if (!j) throw new Error(lastError || 'Claude API: no model answered');
   const raw = (j.content && j.content[0] && j.content[0].text || '').trim();
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
@@ -103,9 +121,11 @@ export async function syncTranslations({ apiKey, url, headers, post, langs }) {
   const existing = {};
   (await tr.json()).forEach(t => { existing[t.language] = t; });
 
-  for (const lang of langs) {
+  // All languages at once. One after another, five translations took longer than the 60
+  // seconds a function may run, and the send died before a single email left.
+  await Promise.all(langs.map(async (lang) => {
     const row = existing[lang];
-    if (row && row.source_hash === want) { result.skipped.push(lang); continue; }
+    if (row && row.source_hash === want) { result.skipped.push(lang); return; }
     try {
       const out = await translatePost({ apiKey, lang, title: post.title, text: sourceText });
       const body = {
@@ -124,6 +144,6 @@ export async function syncTranslations({ apiKey, url, headers, post, langs }) {
     } catch (e) {
       result.failed.push(`${lang}: ${String((e && e.message) || e).slice(0, 160)}`);
     }
-  }
+  }));
   return result;
 }
